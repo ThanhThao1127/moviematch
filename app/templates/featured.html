@@ -1,0 +1,296 @@
+
+{% extends "base.html" %}
+{% block title %}Phim nổi bật | MovieMatch{% endblock %}
+
+{% block content %}
+<div class="home-page featured-page">
+
+    <!-- HERO -->
+    <section class="home-hero">
+        <div class="home-hero-top">
+            <span>MOVIEMATCH COLLECTION</span>
+            <span>CURATED CINEMA · 2026</span>
+        </div>
+
+        <div class="home-hero-content">
+            <div class="home-hero-copy">
+                <p class="home-eyebrow">
+                    <span class="home-eyebrow-line"></span>
+                    THE FEATURED COLLECTION
+                </p>
+
+                <h1>
+                    Những bộ phim
+                    <em>đáng nhớ.</em>
+                </h1>
+
+                <p class="home-description">
+                    Khám phá những tác phẩm điện ảnh được đánh giá cao
+                    và nhận được nhiều sự quan tâm từ cộng đồng yêu phim.
+                </p>
+
+                <a href="#top-rated" class="home-primary-button">
+                    KHÁM PHÁ BỘ SƯU TẬP
+                    <span>↘</span>
+                </a>
+            </div>
+
+            <div class="home-hero-art">
+                <div class="home-art-frame featured-art-frame">
+                    <span class="home-art-number">MM / 001</span>
+
+                    <div class="home-art-circle"></div>
+
+                    <div class="home-art-title">
+                        <span>THE ART OF</span>
+                        <strong>CINEMA</strong>
+                        <span>FEATURED FILMS</span>
+                    </div>
+
+                    <div class="home-art-bottom">
+                        <span>STORIES</span>
+                        <span>·</span>
+                        <span>EMOTIONS</span>
+                        <span>·</span>
+                        <span>MEMORIES</span>
+                    </div>
+                </div>
+
+                <div class="home-art-caption">
+                    <span>MOVIEMATCH EDITION</span>
+                    <span>01 — 02</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-hero-bottom">
+            <span>DISCOVER YOUR NEXT FAVORITE</span>
+            <span>EST. MOVIEMATCH</span>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="home-discover featured-intro">
+        <div class="home-search-heading">
+            <div>
+                <p class="home-section-label">
+                    <span class="home-eyebrow-line"></span>
+                    A WORLD OF STORIES
+                </p>
+
+                <h2>
+                    Điện ảnh, <em>qua góc nhìn của bạn.</em>
+                </h2>
+            </div>
+
+            <p>
+                Hai bộ sưu tập được tuyển chọn dựa trên điểm đánh giá
+                và mức độ quan tâm của người xem.
+            </p>
+        </div>
+
+        <div class="featured-collection-links">
+            <a href="#top-rated" class="featured-collection-link">
+                <span>01 / TOP RATED</span>
+                <strong>Đánh giá cao</strong>
+                <small>Những tác phẩm có điểm số nổi bật</small>
+                <span class="featured-link-arrow">↘</span>
+            </a>
+
+            <a href="#most-reviewed" class="featured-collection-link">
+                <span>02 / MOST REVIEWED</span>
+                <strong>Được đánh giá nhiều</strong>
+                <small>Những bộ phim thu hút nhiều lượt đánh giá</small>
+                <span class="featured-link-arrow">↘</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- TOP RATED -->
+    <section class="home-discover featured-collection" id="top-rated">
+        <div class="home-collection-heading">
+            <div>
+                <p class="home-section-label">
+                    <span class="home-eyebrow-line"></span>
+                    01 / TOP RATED
+                </p>
+
+                <h2>Đánh giá <em>cao.</em></h2>
+
+                <p>
+                    Những bộ phim sở hữu điểm đánh giá nổi bật
+                    từ cộng đồng người xem.
+                </p>
+            </div>
+
+            <div class="home-collection-index">
+                <strong>01</strong>
+                <span>COLLECTION</span>
+            </div>
+        </div>
+
+        {% if featured_movies %}
+        <div class="home-movie-grid">
+            {% for movie in featured_movies %}
+            <article class="home-movie-card">
+                <a href="/recommendations/{{ movie.movie_id }}"
+                   class="featured-movie-main-link">
+
+                    <div class="home-movie-visual">
+                        <span class="home-movie-index">
+                            TOP RATED / {{ "%02d"|format(loop.index) }}
+                        </span>
+
+                        <span class="featured-rating">
+                            ★ {{ "%.1f"|format(movie.average_rating) }}
+                        </span>
+
+                        <span class="home-movie-monogram">M</span>
+
+                        <span class="home-movie-open">↗</span>
+
+                        <div class="home-movie-visual-caption">
+                            <span>MOVIEMATCH</span>
+                            <span>FEATURED FILM</span>
+                        </div>
+                    </div>
+
+                    <div class="home-movie-info">
+                        <div class="home-movie-meta">
+                            <span>FEATURED MOVIE</span>
+                            <span>NO. {{ "%02d"|format(loop.index) }}</span>
+                        </div>
+
+                        <h3>{{ movie.title }}</h3>
+
+                        <p class="home-movie-genres">
+                            {{ movie.genres }}
+                        </p>
+
+                        <div class="home-movie-footer">
+                            <span>
+                                {{ movie.rating_count }} lượt đánh giá
+                            </span>
+                            <span class="home-movie-arrow">↗</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="home-empty-state">
+            <span>TOP RATED COLLECTION</span>
+            <h3>Chưa có phim nổi bật</h3>
+            <p>Danh sách phim đánh giá cao hiện chưa có dữ liệu.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- MOST REVIEWED -->
+    <section class="home-discover featured-collection featured-popular"
+             id="most-reviewed">
+
+        <div class="home-collection-heading">
+            <div>
+                <p class="home-section-label">
+                    <span class="home-eyebrow-line"></span>
+                    02 / MOST REVIEWED
+                </p>
+
+                <h2>Được quan tâm <em>nhiều.</em></h2>
+
+                <p>
+                    Những bộ phim nhận được nhiều lượt đánh giá
+                    từ cộng đồng MovieMatch.
+                </p>
+            </div>
+
+            <div class="home-collection-index">
+                <strong>02</strong>
+                <span>COLLECTION</span>
+            </div>
+        </div>
+
+        {% if popular_movies %}
+        <div class="home-movie-grid">
+            {% for movie in popular_movies %}
+            <article class="home-movie-card">
+                <a href="/recommendations/{{ movie.movie_id }}"
+                   class="featured-movie-main-link">
+
+                    <div class="home-movie-visual">
+                        <span class="home-movie-index">
+                            MOST REVIEWED / {{ "%02d"|format(loop.index) }}
+                        </span>
+
+                        <span class="featured-rating">
+                            ★ {{ "%.1f"|format(movie.average_rating) }}
+                        </span>
+
+                        <span class="home-movie-monogram">M</span>
+
+                        <span class="home-movie-open">↗</span>
+
+                        <div class="home-movie-visual-caption">
+                            <span>MOVIEMATCH</span>
+                            <span>POPULAR FILM</span>
+                        </div>
+                    </div>
+
+                    <div class="home-movie-info">
+                        <div class="home-movie-meta">
+                            <span>POPULAR MOVIE</span>
+                            <span>NO. {{ "%02d"|format(loop.index) }}</span>
+                        </div>
+
+                        <h3>{{ movie.title }}</h3>
+
+                        <p class="home-movie-genres">
+                            {{ movie.genres }}
+                        </p>
+
+                        <div class="home-movie-footer">
+                            <span>
+                                {{ movie.rating_count }} lượt đánh giá
+                            </span>
+                            <span class="home-movie-arrow">↗</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="home-empty-state">
+            <span>MOST REVIEWED COLLECTION</span>
+            <h3>Chưa có dữ liệu phim phổ biến</h3>
+            <p>Danh sách phim được đánh giá nhiều hiện chưa có dữ liệu.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- CLOSING -->
+    <section class="home-statement featured-statement">
+        <p class="home-section-label">YOUR NEXT MOVIE STARTS HERE</p>
+
+        <h2>
+            Một bộ phim.
+            <em>Một thế giới mới.</em>
+        </h2>
+
+        <p>
+            Tiếp tục khám phá và tìm kiếm câu chuyện điện ảnh
+            phù hợp với sở thích của bạn.
+        </p>
+
+        <a href="/" class="home-text-link">
+            TRỞ VỀ TRANG KHÁM PHÁ
+            <span>↗</span>
+        </a>
+
+        <span class="home-statement-decoration">M</span>
+    </section>
+
+</div>
+{% endblock %}

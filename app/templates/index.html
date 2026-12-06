@@ -1,0 +1,256 @@
+
+{% extends "base.html" %}
+
+{% block title %}Khám phá | MovieMatch{% endblock %}
+
+{% block content %}
+
+<main class="home-page">
+
+    <!-- HERO -->
+    <section class="home-hero">
+
+        <div class="home-hero-top">
+            <span>THE WORLD OF CINEMA</span>
+            <span>ISSUE NO. 001 — MOVIEMATCH</span>
+        </div>
+
+        <div class="home-hero-content">
+
+            <div class="home-hero-copy">
+                <p class="home-eyebrow">
+                    <span class="home-eyebrow-line"></span>
+                    YOUR PERSONAL CINEMA GUIDE
+                </p>
+
+                <h1>
+                    Every film<br>
+                    has a <em>story.</em><br>
+                    Find yours.
+                </h1>
+
+                <p class="home-description">
+                    Không chỉ tìm kiếm một bộ phim.
+                    Hãy khám phá những câu chuyện mới,
+                    những thế giới mới và những bộ phim
+                    có thể bạn chưa từng nghĩ đến.
+                </p>
+
+                <a href="#discover" class="home-primary-button">
+                    KHÁM PHÁ ĐIỆN ẢNH
+                    <span>↗</span>
+                </a>
+            </div>
+
+            <div class="home-hero-art">
+                <div class="home-art-frame">
+                    <div class="home-art-number">MM / 001</div>
+
+                    <div class="home-art-circle"></div>
+
+                    <div class="home-art-title">
+                        <span>THE</span>
+                        <strong>CINEMA</strong>
+                        <span>IS A FEELING</span>
+                    </div>
+
+                    <div class="home-art-bottom">
+                        <span>DISCOVER</span>
+                        <span>•</span>
+                        <span>EXPLORE</span>
+                        <span>•</span>
+                        <span>REPEAT</span>
+                    </div>
+                </div>
+
+                <div class="home-art-caption">
+                    <span>01 — A NEW WAY TO WATCH</span>
+                    <span>EST. 2026</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="home-hero-bottom">
+            <span>CURATED FOR YOUR NEXT MOVIE NIGHT</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+    <section class="home-search-section">
+
+        <div class="home-search-heading">
+            <div>
+                <span class="home-section-label">FIND YOUR NEXT FILM</span>
+                <h2>What are you<br><em>in the mood for?</em></h2>
+            </div>
+
+            <p>
+                Một bộ phim hay có thể bắt đầu
+                từ một lần tìm kiếm.
+            </p>
+        </div>
+
+        <form class="home-search-form" action="/" method="get">
+            <span class="home-search-icon">⌕</span>
+
+            <input
+                type="text"
+                name="keyword"
+                value="{{ keyword }}"
+                placeholder="Tìm tên phim bạn muốn khám phá..."
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                TÌM KIẾM <span>↗</span>
+            </button>
+        </form>
+
+    </section>
+
+
+    <!-- MOVIE COLLECTION -->
+    <section class="home-discover" id="discover">
+
+        <div class="home-collection-heading">
+            <div>
+                <span class="home-section-label">
+                    THE MOVIEMATCH COLLECTION
+                </span>
+
+                {% if keyword %}
+                    <h2>Kết quả <em>tìm kiếm.</em></h2>
+                    <p>
+                        Những bộ phim phù hợp với từ khóa
+                        "{{ keyword }}".
+                    </p>
+                {% else %}
+                    <h2>Stories worth <em>watching.</em></h2>
+                    <p>
+                        Bắt đầu hành trình khám phá
+                        với những bộ phim trong thư viện.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="home-collection-index">
+                <span>COLLECTION</span>
+                <strong>01</strong>
+                <span>— MOVIES</span>
+            </div>
+        </div>
+
+
+        {% if movies %}
+
+        <div class="home-movie-grid">
+
+            {% for movie in movies %}
+
+            <a
+                href="/recommendations/{{ movie.movie_id }}"
+                class="home-movie-card {% if loop.first %}home-movie-card-featured{% endif %}"
+            >
+
+                <div class="home-movie-visual">
+
+                    <span class="home-movie-index">
+                        NO. {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    <div class="home-movie-monogram">
+                        {{ movie.title[:1] }}
+                    </div>
+
+                    <span class="home-movie-open">↗</span>
+
+                    <div class="home-movie-visual-caption">
+                        <span>MOVIEMATCH ARCHIVE</span>
+                        <span>{{ movie.average_rating|round(1) }} / 5</span>
+                    </div>
+
+                </div>
+
+                <div class="home-movie-info">
+
+                    <div class="home-movie-meta">
+                        <span>FILM NO. {{ loop.index }}</span>
+                        <span>{{ movie.rating_count }} RATINGS</span>
+                    </div>
+
+                    <h3>{{ movie.title }}</h3>
+
+                    <p class="home-movie-genres">
+                        {{ (movie.genres or "Chưa phân loại").replace("|", " · ") }}
+                    </p>
+
+                    <div class="home-movie-footer">
+                        <span>EXPLORE SIMILAR FILMS</span>
+                        <span class="home-movie-arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="home-empty-state">
+            <span>NO RESULTS FOUND</span>
+            <h3>Chưa tìm thấy bộ phim phù hợp.</h3>
+            <p>
+                Hãy thử một tên phim khác để tiếp tục khám phá.
+            </p>
+            <a href="/">QUAY LẠI KHÁM PHÁ ↗</a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BRAND STATEMENT -->
+    <section class="home-statement">
+
+        <span class="home-section-label">A LITTLE MORE THAN MOVIES</span>
+
+        <h2>
+            Not just a movie.<br>
+            <em>A connection.</em>
+        </h2>
+
+        <p>
+            MovieMatch sử dụng phương pháp lọc cộng tác
+            dựa trên sự tương đồng giữa các bộ phim,
+            giúp bạn tìm thấy những lựa chọn tiếp theo
+            từ chính dữ liệu đánh giá điện ảnh.
+        </p>
+
+        <a href="/about" class="home-text-link">
+            TÌM HIỂU VỀ MOVIEMATCH <span>↗</span>
+        </a>
+
+        <div class="home-statement-decoration">MM.</div>
+
+    </section>
+
+</main>
+{% if keyword %}
+<script>
+    window.addEventListener("load", function () {
+        document.getElementById("discover").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

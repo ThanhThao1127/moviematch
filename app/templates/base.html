@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#873F5B">
+    <meta name="description" content="MovieMatch - Khám phá và tìm kiếm những bộ phim phù hợp với bạn.">
+    <title>{% block title %}MovieMatch{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="/" class="logo">
+            <span class="logo-icon">M</span>
+            <span>MovieMatch</span>
+        </a>
+
+        <nav>
+            <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">Khám phá</a>
+            <a href="/genres" class="{% if request.url.path.startswith('/genres') %}active{% endif %}">Thể loại</a>
+            <a href="/featured" class="{% if request.url.path == '/featured' %}active{% endif %}">Phim nổi bật</a>
+            <a href="/suggested" class="{% if request.url.path == '/suggested' %}active{% endif %}">Phim được gợi ý</a>
+            <a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}">Giới thiệu</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <a href="/" class="footer-logo">MovieMatch</a>
+        <p>Khám phá những câu chuyện điện ảnh dành cho bạn.</p>
+        <p class="footer-note">Powered by MovieLens Latest Small Dataset</p>
+        <p class="footer-note"><a href="/docs">API Documentation</a></p>
+    </div>
+</footer>
+</body>
+</html>

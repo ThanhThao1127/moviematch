@@ -1,0 +1,313 @@
+
+{% extends "base.html" %}
+{% block title %}Thể loại phim | MovieMatch{% endblock %}
+
+{% block content %}
+
+<div class="genre-page">
+
+    <section class="genre-hero">
+        <div class="genre-hero-top">
+            <span>MOVIEMATCH COLLECTION</span>
+            <span>01 — EXPLORE BY GENRE</span>
+        </div>
+
+        <div class="genre-hero-content">
+            <div class="genre-hero-copy">
+                <p class="genre-eyebrow">
+                    <span></span>
+                    THE WORLD OF CINEMA
+                </p>
+
+                <h1>
+                    Find your
+                    <em>kind of story.</em>
+                </h1>
+
+                <p class="genre-description">
+                    Khám phá thế giới điện ảnh qua những thể loại bạn yêu thích.
+                    Mỗi lựa chọn là một hành trình và mỗi bộ phim là một câu chuyện riêng.
+                </p>
+
+                <a href="#genre-explorer" class="genre-primary-button">
+                    KHÁM PHÁ THỂ LOẠI <span>↓</span>
+                </a>
+            </div>
+
+            <div class="genre-hero-art">
+                <div class="genre-art-frame">
+                    <span class="genre-art-number">
+                        MM — COLLECTION NO. 01
+                    </span>
+
+                    <div class="genre-art-circle"></div>
+
+                    <div class="genre-art-title">
+                        <span>THE ART OF</span>
+                        <strong>CINEMA</strong>
+                        <span>EVERY GENRE TELLS A STORY</span>
+                    </div>
+
+                    <div class="genre-art-bottom">
+                        <span>DRAMA</span>
+                        <span>ROMANCE</span>
+                        <span>THRILLER</span>
+                    </div>
+                </div>
+
+                <div class="genre-art-caption">
+                    <span>MOVIEMATCH ARCHIVE</span>
+                    <span>EST. 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="genre-hero-bottom">
+            <span>DISCOVER YOUR NEXT FAVORITE</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="genre-statistics">
+        <div class="genre-stat">
+            <span>{{ genres|length }}</span>
+            <p>THỂ LOẠI PHIM</p>
+        </div>
+
+        <div class="genre-stat">
+            <span>{{ genre_counts.values()|sum }}</span>
+            <p>LƯỢT PHÂN LOẠI PHIM</p>
+        </div>
+
+        <div class="genre-stat">
+            <span>{{ movies|length if selected_genre else 0 }}</span>
+            <p>PHIM ĐANG HIỂN THỊ</p>
+        </div>
+    </section>
+
+
+    <!-- GENRE EXPLORER -->
+    <section class="genre-discover" id="genre-explorer">
+
+        <div class="genre-collection-heading">
+            <div>
+                <p class="genre-section-label">
+                    01 / EXPLORE COLLECTIONS
+                </p>
+
+                <h2>
+                    Choose your <em>world.</em>
+                </h2>
+
+                <p>
+                    Mỗi thể loại là một hành trình điện ảnh khác nhau.
+                </p>
+            </div>
+
+            <div class="genre-collection-index">
+                <strong>{{ genres|length }}</strong>
+                <span>GENRES</span>
+            </div>
+        </div>
+
+
+        <!-- FEATURED GENRES -->
+        <div class="genre-feature-grid">
+
+            {% for item in genres[:6] %}
+
+            <a
+                href="/genres?genre={{ item[0] | urlencode }}#genre-results"
+                class="genre-feature-card {% if selected_genre == item[0] %}selected{% endif %}"
+            >
+                <span class="genre-card-number">
+                    COLLECTION / {{ "%02d"|format(loop.index) }}
+                </span>
+
+                <div>
+                    <h3>{{ item[0] }}</h3>
+                    <p>{{ item[1] }} bộ phim</p>
+                </div>
+
+                <span class="genre-card-arrow">↗</span>
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ALL GENRES -->
+        <div class="genre-all-heading">
+            <div>
+                <p class="genre-section-label">
+                    02 / COMPLETE ARCHIVE
+                </p>
+
+                <h2>Tất cả thể loại</h2>
+            </div>
+
+            <span>{{ genres|length }} thể loại</span>
+        </div>
+
+
+        <div class="genre-list">
+
+            <a
+                href="/genres#genre-results"
+                class="genre-chip {% if not selected_genre %}selected{% endif %}"
+            >
+                Tất cả phim
+            </a>
+
+            {% for item in genres %}
+
+            <a
+                href="/genres?genre={{ item[0] | urlencode }}#genre-results"
+                class="genre-chip {% if selected_genre == item[0] %}selected{% endif %}"
+            >
+                {{ item[0] }}
+                <span>{{ item[1] }}</span>
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- MOVIE RESULTS -->
+        <div class="genre-results" id="genre-results">
+
+            <div class="genre-collection-heading">
+                <div>
+                    <p class="genre-section-label">
+                        {% if selected_genre %}
+                            03 / SELECTED COLLECTION
+                        {% else %}
+                            03 / MOVIEMATCH PICKS
+                        {% endif %}
+                    </p>
+
+                    <h2>
+                        {% if selected_genre %}
+                            {{ selected_genre }} <em>collection.</em>
+                        {% else %}
+                            Stories to <em>discover.</em>
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if selected_genre %}
+                            Những bộ phim thuộc thể loại {{ selected_genre }}.
+                        {% else %}
+                            Một số bộ phim nổi bật để bạn bắt đầu hành trình.
+                        {% endif %}
+                    </p>
+                </div>
+
+                {% if selected_genre %}
+                <a href="/genres#genre-explorer" class="genre-clear-filter">
+                    XÓA BỘ LỌC <span>↗</span>
+                </a>
+                {% endif %}
+            </div>
+
+
+            {% if movies %}
+
+            <div class="genre-movie-grid">
+
+                {% for movie in movies %}
+
+                <article class="genre-movie-card">
+                    <a
+                        href="/recommendations/{{ movie.movie_id }}"
+                        class="genre-movie-main-link"
+                    >
+                        <div class="genre-movie-visual">
+                            <span class="genre-movie-index">
+                                MOVIE / {{ "%02d"|format(loop.index) }}
+                            </span>
+
+                            <span class="genre-movie-monogram">M</span>
+                            <span class="genre-movie-open">↗</span>
+
+                            <div class="genre-movie-caption">
+                                <span>MOVIEMATCH ARCHIVE</span>
+                                <span>
+                                    ★ {{ "%.1f"|format(movie.average_rating) }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="genre-movie-info">
+                            <div class="genre-movie-meta">
+                                <span>FEATURED FILM</span>
+                                <span>{{ movie.rating_count }} RATINGS</span>
+                            </div>
+
+                            <h3>{{ movie.title }}</h3>
+                            <p>{{ movie.genres }}</p>
+
+                            <div class="genre-movie-footer">
+                                <span>KHÁM PHÁ PHIM TƯƠNG TỰ</span>
+                                <span class="genre-movie-arrow">↗</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="genre-empty-state">
+                <span>NO FILMS FOUND</span>
+
+                <h3>Chưa có phim trong danh mục này.</h3>
+
+                <p>
+                    Hãy thử khám phá những thể loại khác trong bộ sưu tập.
+                </p>
+
+                <a href="/genres#genre-explorer">
+                    XEM TẤT CẢ THỂ LOẠI ↗
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </section>
+
+
+    <!-- CLOSING STATEMENT -->
+    <section class="genre-statement">
+        <p class="genre-section-label">
+            THE MOVIEMATCH EXPERIENCE
+        </p>
+
+        <h2>
+            Every genre.<br>
+            <em>A different feeling.</em>
+        </h2>
+
+        <p>
+            Từ những câu chuyện lãng mạn đến những chuyến phiêu lưu kỳ thú,
+            hãy để MovieMatch giúp bạn tìm thấy bộ phim tiếp theo.
+        </p>
+
+        <a href="/" class="genre-text-link">
+            TRỞ VỀ KHÁM PHÁ <span>↗</span>
+        </a>
+
+        <span class="genre-statement-decoration">M</span>
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,310 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gợi ý phim | MovieMatch{% endblock %}
+
+{% block content %}
+
+<div class="home-page recommendation-page">
+
+    {% if movie %}
+
+    <!-- HERO -->
+    <section class="home-hero recommendation-hero">
+
+        <div class="home-hero-top">
+            <span>MOVIEMATCH ARCHIVE</span>
+            <span>03 — PERSONALIZED DISCOVERY</span>
+        </div>
+
+        <div class="home-hero-content">
+
+            <div class="home-hero-copy">
+
+                <p class="home-eyebrow">
+                    <span class="home-eyebrow-line"></span>
+                    YOUR SELECTED MOVIE
+                </p>
+
+                <h1>
+                    Your next
+                    <em>great story.</em>
+                </h1>
+
+                <p class="home-description">
+                    Khám phá những bộ phim có mức độ tương đồng cao
+                    với lựa chọn điện ảnh của bạn.
+                </p>
+
+                <a href="#recommendation-results" class="home-primary-button">
+                    KHÁM PHÁ GỢI Ý <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="recommendation-selected-art">
+
+                <div class="recommendation-poster">
+
+                    <span class="recommendation-poster-label">
+                        MOVIEMATCH SELECTION
+                    </span>
+
+                    <span class="recommendation-poster-monogram">MM</span>
+
+                    <div class="recommendation-poster-bottom">
+                        <span>YOUR SELECTED FILM</span>
+                        <span>EST. 2026</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="home-hero-bottom">
+            <span>PERSONALIZED FILM DISCOVERY</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- SELECTED MOVIE -->
+    <section class="recommendation-selected">
+
+        <div class="recommendation-selected-heading">
+
+            <div>
+                <p class="home-section-label">
+                    YOUR STARTING POINT
+                </p>
+
+                <h2>Phim bạn <em>đã chọn.</em></h2>
+            </div>
+
+            <a href="/" class="home-text-link">
+                CHỌN PHIM KHÁC <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="selected-movie-card">
+
+            <div class="selected-movie-symbol">
+                <span>MM</span>
+                <small>SELECTED FILM</small>
+            </div>
+
+            <div class="selected-movie-information">
+
+                <p class="home-section-label">
+                    YOUR SELECTED MOVIE
+                </p>
+
+                <h2>{{ movie.title }}</h2>
+
+                <p class="selected-genres">
+                    {{ movie.genres or "Chưa phân loại" }}
+                </p>
+
+                <div class="selected-meta">
+
+                    <span>
+                        ★ {{ "%.1f"|format(movie.average_rating) }}
+                    </span>
+
+                    <span>
+                        {{ movie.rating_count }} lượt đánh giá
+                    </span>
+
+                </div>
+
+                <p class="selected-description">
+                    Đây là điểm khởi đầu cho hành trình khám phá
+                    những bộ phim có nội dung và sở thích người xem tương đồng.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECOMMENDATION RESULTS -->
+    <section class="home-discover recommendation-section"
+             id="recommendation-results">
+
+        <div class="home-collection-heading">
+
+            <div>
+
+                <p class="home-section-label">
+                    01 / PERSONALIZED DISCOVERY
+                </p>
+
+                <h2>
+                    Những bộ phim
+                    <em>dành cho bạn.</em>
+                </h2>
+
+                <p>
+                    Kết quả được tính toán từ lịch sử đánh giá chung
+                    của người dùng.
+                </p>
+
+            </div>
+
+            <div class="home-collection-index">
+                <strong>{{ recommendations|length }}</strong>
+                <span>FILM PICKS</span>
+            </div>
+
+        </div>
+
+
+        {% if recommendations %}
+
+        <div class="home-movie-grid recommendation-movie-grid">
+
+            {% for item, score, common_raters in recommendations %}
+
+            <article class="home-movie-card recommendation-movie-card">
+
+                <div class="home-movie-visual">
+
+                    <span class="home-movie-index">
+                        RECOMMENDATION / {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    <span class="home-movie-monogram">M</span>
+
+                    <span class="home-movie-open">↗</span>
+
+                    <div class="home-movie-visual-caption">
+                        <span>MOVIEMATCH ARCHIVE</span>
+                        <span>
+                            ★ {{ "%.1f"|format(item.average_rating) }}
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="home-movie-info">
+
+                    <div class="home-movie-meta">
+                        <span>SIMILAR MOVIE</span>
+                        <span>{{ item.rating_count }} RATINGS</span>
+                    </div>
+
+                    <h3>{{ item.title }}</h3>
+
+                    <p class="home-movie-genres">
+                        {{ item.genres or "Chưa phân loại" }}
+                    </p>
+
+                    <div class="recommendation-score">
+
+                        <div class="recommendation-score-heading">
+                            <span>ĐỘ TƯƠNG ĐỒNG</span>
+                            <strong>{{ "%.3f"|format(score) }}</strong>
+                        </div>
+
+                        <div class="recommendation-score-track">
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                    <div class="recommendation-raters">
+                        <span>NGƯỜI ĐÁNH GIÁ CHUNG</span>
+                        <strong>{{ common_raters }}</strong>
+                    </div>
+
+                    <div class="home-movie-footer">
+                        <span>MOVIEMATCH RECOMMENDATION</span>
+                        <span class="home-movie-arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="home-empty-state">
+
+            <span>NO RECOMMENDATIONS FOUND</span>
+
+            <h3>Chưa có dữ liệu gợi ý.</h3>
+
+            <p>
+                Hiện chưa tìm thấy phim tương đồng với lựa chọn này.
+                Hãy thử khám phá một bộ phim khác.
+            </p>
+
+            <a href="/">CHỌN PHIM KHÁC ↗</a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- CLOSING -->
+    <section class="home-statement recommendation-statement">
+
+        <p class="home-section-label">
+            THE MOVIEMATCH EXPERIENCE
+        </p>
+
+        <h2>
+            One film.<br>
+            <em>Endless stories.</em>
+        </h2>
+
+        <p>
+            Mỗi bộ phim là một cánh cửa mở ra thế giới điện ảnh mới.
+            Hãy tiếp tục hành trình khám phá của bạn.
+        </p>
+
+        <a href="/" class="home-text-link">
+            TRỞ VỀ KHÁM PHÁ <span>↗</span>
+        </a>
+
+        <span class="home-statement-decoration">M</span>
+
+    </section>
+
+
+    {% else %}
+
+    <div class="home-empty-state recommendation-not-found">
+
+        <span>MOVIEMATCH ARCHIVE</span>
+
+        <h3>Không tìm thấy bộ phim.</h3>
+
+        <p>
+            Bộ phim bạn đang tìm kiếm không tồn tại
+            hoặc không có trong cơ sở dữ liệu.
+        </p>
+
+        <a href="/">QUAY LẠI TRANG CHỦ ↗</a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,2744 @@
+
+/* =========================================================
+   MOVIEMATCH
+   BURGUNDY - CREAM
+   CINEMA EDITORIAL DESIGN SYSTEM
+========================================================= */
+
+/* ---------------------------------------------------------
+   01. DESIGN TOKENS
+--------------------------------------------------------- */
+
+:root {
+    --wine: #70283b;
+    --wine-dark: #481725;
+    --wine-light: #934b5b;
+
+    --cream: #f8f4ed;
+    --cream-dark: #eee6da;
+    --paper: #fffdf9;
+
+    --ink: #30252a;
+    --muted: #82746f;
+    --muted-light: #a99a91;
+
+    --border: rgba(72, 23, 37, .16);
+    --border-light: rgba(72, 23, 37, .09);
+
+    --white: #ffffff;
+
+    --font-main: "Times New Roman", Times, serif;
+
+    --page-width: 1440px;
+    --page-padding: clamp(22px, 6vw, 90px);
+
+    --transition: .28s ease;
+}
+
+
+/* ---------------------------------------------------------
+   02. RESET & GLOBAL
+--------------------------------------------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-width: 320px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+    font-family: var(--font-main);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    color: var(--white);
+    background: var(--wine);
+}
+
+
+/* ---------------------------------------------------------
+   03. SHARED PAGE CONTAINER
+--------------------------------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: var(--page-width);
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.home-page,
+.genre-page {
+    width: 100%;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.home-page *,
+.genre-page * {
+    font-family: var(--font-main);
+}
+
+
+/* ---------------------------------------------------------
+   04. NAVIGATION
+--------------------------------------------------------- */
+
+.navbar {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+    width: 100%;
+    max-width: var(--page-width);
+    min-height: 82px;
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+
+    color: var(--wine-dark);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: -.5px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--cream);
+    background: var(--wine);
+
+    font-size: 23px;
+    font-style: italic;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(14px, 2.1vw, 30px);
+}
+
+.navbar nav a {
+    position: relative;
+    padding: 10px 0;
+
+    color: var(--muted);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.navbar nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+
+    height: 1px;
+    content: "";
+
+    background: var(--wine);
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition);
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--wine);
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+    transform: scaleX(1);
+}
+
+
+/* ---------------------------------------------------------
+   05. FOOTER
+--------------------------------------------------------- */
+
+footer {
+    width: 100%;
+    color: var(--cream);
+    background: var(--wine-dark);
+}
+
+.footer-inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 48px var(--page-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 30px;
+}
+
+.footer-logo {
+    color: var(--cream);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.footer-inner p {
+    color: #d8c8c5;
+    font-size: 13px;
+}
+
+.footer-inner .footer-note {
+    color: #bda8a5;
+    font-size: 11px;
+}
+
+.footer-inner a:not(.footer-logo) {
+    color: #e5c8c7;
+    transition: var(--transition);
+}
+
+.footer-inner a:not(.footer-logo):hover {
+    color: var(--white);
+}
+
+
+/* ---------------------------------------------------------
+   06. SHARED HERO
+--------------------------------------------------------- */
+
+.home-hero {
+    position: relative;
+    padding: 24px var(--page-padding) 25px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.home-hero-top,
+.home-hero-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.home-hero-top {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.home-hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: clamp(35px, 7vw, 100px);
+
+    padding: clamp(55px, 8vw, 100px) 0;
+}
+
+.home-hero-copy {
+    max-width: 650px;
+}
+
+.home-eyebrow,
+.home-section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--wine);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.home-eyebrow-line {
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--wine);
+    flex-shrink: 0;
+}
+
+.home-hero-copy h1 {
+    margin: 26px 0 25px;
+
+    color: var(--wine-dark);
+    font-size: clamp(52px, 6.5vw, 86px);
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: .99;
+}
+
+.home-hero-copy h1 em {
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.home-description {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.home-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+
+    margin-top: 30px;
+    padding: 15px 21px;
+
+    color: var(--white);
+    background: var(--wine);
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    transition: var(--transition);
+}
+
+.home-primary-button:hover {
+    background: var(--wine-dark);
+    transform: translateY(-3px);
+}
+
+.home-primary-button span {
+    font-size: 18px;
+}
+
+.home-hero-bottom {
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* ---------------------------------------------------------
+   07. SHARED HERO ART
+--------------------------------------------------------- */
+
+.home-hero-art {
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+}
+
+.home-art-frame {
+    position: relative;
+    min-height: 420px;
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.home-art-frame::before,
+.home-art-frame::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    content: "";
+
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.home-art-frame::before {
+    width: 310px;
+    height: 310px;
+}
+
+.home-art-frame::after {
+    width: 235px;
+    height: 235px;
+}
+
+.home-art-number {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.home-art-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 155px;
+    height: 155px;
+
+    border-radius: 50%;
+    background: #a65c66;
+    opacity: .85;
+
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.home-art-title {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    line-height: 1;
+}
+
+.home-art-title span {
+    font-size: 12px;
+    letter-spacing: 6px;
+}
+
+.home-art-title strong {
+    margin: 13px 0;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.home-art-bottom {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.home-art-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 12px;
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------------------------------------------------------
+   08. SHARED SECTION HEADINGS
+--------------------------------------------------------- */
+
+.home-discover {
+    padding: 85px var(--page-padding);
+    background: var(--cream);
+}
+
+.home-collection-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+}
+
+.home-collection-heading h2,
+.home-search-heading h2 {
+    margin: 19px 0 12px;
+
+    color: var(--wine-dark);
+    font-size: clamp(36px, 4.5vw, 57px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.05;
+}
+
+.home-collection-heading h2 em,
+.home-search-heading h2 em {
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.home-collection-heading p:not(.home-section-label) {
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.home-collection-index {
+    min-width: 95px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.home-collection-index strong {
+    color: var(--wine);
+    font-size: 42px;
+    font-weight: 400;
+}
+
+
+/* ---------------------------------------------------------
+   09. HOMEPAGE SEARCH
+--------------------------------------------------------- */
+
+.home-search-section {
+    padding: 65px var(--page-padding) 75px;
+    background: var(--cream-dark);
+}
+
+.home-search-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.home-search-heading h2 {
+    margin-bottom: 0;
+}
+
+.home-search-heading > p {
+    max-width: 270px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.home-search-form {
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 8px 10px 8px 20px;
+
+    background: var(--paper);
+    border: 1px solid var(--border);
+}
+
+.home-search-icon {
+    color: var(--wine);
+    font-size: 28px;
+}
+
+.home-search-form input {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 15px;
+}
+
+.home-search-form input::placeholder {
+    color: var(--muted-light);
+}
+
+.home-search-form button {
+    min-width: 130px;
+    height: 48px;
+    padding: 0 18px;
+
+    color: var(--white);
+    background: var(--wine);
+    border: none;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    transition: var(--transition);
+}
+
+.home-search-form button:hover {
+    background: var(--wine-dark);
+}
+
+
+/* ---------------------------------------------------------
+   10. SHARED MOVIE GRID
+--------------------------------------------------------- */
+
+.home-movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 23px;
+
+    margin-top: 38px;
+}
+
+.home-movie-card {
+    min-width: 0;
+    display: block;
+
+    color: var(--ink);
+    background: transparent;
+
+    transition: var(--transition);
+}
+
+.home-movie-card-featured {
+    grid-column: span 1;
+}
+
+.home-movie-visual {
+    position: relative;
+    min-height: 285px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.home-movie-card:nth-child(3n + 2) .home-movie-visual {
+    background: #89565a;
+}
+
+.home-movie-card:nth-child(3n) .home-movie-visual {
+    background: #573842;
+}
+
+.home-movie-visual::before,
+.home-movie-visual::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    content: "";
+
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    transition: .5s ease;
+
+    z-index: -1;
+}
+
+.home-movie-visual::before {
+    width: 215px;
+    height: 215px;
+}
+
+.home-movie-visual::after {
+    width: 155px;
+    height: 155px;
+}
+
+.home-movie-card:hover .home-movie-visual::before {
+    transform: translate(-50%, -50%) scale(1.22);
+}
+
+.home-movie-card:hover .home-movie-visual::after {
+    transform: translate(-50%, -50%) scale(.82);
+}
+
+.home-movie-index {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+.home-movie-monogram {
+    position: relative;
+    z-index: 1;
+
+    color: rgba(255,255,255,.92);
+    font-size: 105px;
+    font-style: italic;
+    line-height: 1;
+}
+
+.home-movie-open {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    font-size: 20px;
+}
+
+.home-movie-visual-caption {
+    position: absolute;
+    right: 17px;
+    bottom: 16px;
+    left: 17px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.home-movie-info {
+    padding: 17px 2px 0;
+}
+
+.home-movie-meta,
+.home-movie-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.home-movie-info h3 {
+    margin: 13px 0 8px;
+
+    color: var(--wine-dark);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.home-movie-genres {
+    min-height: 22px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.home-movie-footer {
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.home-movie-arrow {
+    color: var(--wine);
+    font-size: 19px;
+    transition: var(--transition);
+}
+
+.home-movie-card:hover .home-movie-arrow {
+    transform: translate(3px, -3px);
+}
+
+
+/* ---------------------------------------------------------
+   11. EMPTY STATES
+--------------------------------------------------------- */
+
+.home-empty-state {
+    margin-top: 35px;
+    padding: 70px 25px;
+
+    text-align: center;
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+}
+
+.home-empty-state > span {
+    color: var(--wine);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.home-empty-state h3 {
+    margin: 15px 0 10px;
+    color: var(--wine-dark);
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.home-empty-state p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.home-empty-state a {
+    display: inline-block;
+    margin-top: 20px;
+
+    color: var(--wine);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------------------------------------------------------
+   12. SHARED CLOSING STATEMENT
+--------------------------------------------------------- */
+
+.home-statement {
+    position: relative;
+    padding: 95px var(--page-padding);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine-dark);
+}
+
+.home-statement .home-section-label {
+    color: #d9b4b2;
+}
+
+.home-statement h2 {
+    position: relative;
+    z-index: 1;
+
+    margin: 25px 0;
+
+    font-size: clamp(48px, 6.5vw, 82px);
+    font-weight: 400;
+    letter-spacing: -2.5px;
+    line-height: 1;
+}
+
+.home-statement h2 em {
+    color: #d9a9a8;
+    font-weight: 400;
+}
+
+.home-statement > p:not(.home-section-label) {
+    position: relative;
+    z-index: 1;
+
+    max-width: 520px;
+
+    color: #d7c5c3;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.home-text-link {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 25px;
+    padding-bottom: 8px;
+
+    color: var(--cream);
+    border-bottom: 1px solid #d9a9a8;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    transition: var(--transition);
+}
+
+.home-text-link:hover {
+    color: #d9a9a8;
+}
+
+.home-statement-decoration {
+    position: absolute;
+    right: 5%;
+    bottom: -80px;
+    z-index: -1;
+
+    color: rgba(255,255,255,.045);
+    font-size: clamp(190px, 30vw, 400px);
+    font-style: italic;
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   13. GENRE PAGE
+========================================================= */
+
+.genre-page {
+    --genre-wine: var(--wine);
+    --genre-deep: var(--wine-dark);
+    --genre-cream: var(--cream);
+    --genre-muted: var(--muted);
+}
+
+
+/* Genre hero */
+
+.genre-hero {
+    padding: 24px var(--page-padding) 25px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.genre-hero-top,
+.genre-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.genre-hero-top {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.genre-hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: clamp(35px, 7vw, 100px);
+
+    padding: clamp(55px, 8vw, 100px) 0;
+}
+
+.genre-eyebrow,
+.genre-section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--wine);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.genre-eyebrow > span {
+    width: 30px;
+    height: 1px;
+    background: var(--wine);
+}
+
+.genre-hero-copy h1 {
+    margin: 26px 0 25px;
+
+    color: var(--wine-dark);
+    font-size: clamp(52px, 6.5vw, 86px);
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: .99;
+}
+
+.genre-hero-copy h1 em {
+    display: block;
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.genre-description {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.genre-primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+
+    margin-top: 30px;
+    padding: 15px 21px;
+
+    color: white;
+    background: var(--wine);
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+
+    transition: var(--transition);
+}
+
+.genre-primary-button:hover {
+    background: var(--wine-dark);
+    transform: translateY(-3px);
+}
+
+.genre-primary-button span {
+    font-size: 18px;
+}
+
+
+/* Genre art */
+
+.genre-hero-art {
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+}
+
+.genre-art-frame {
+    position: relative;
+    min-height: 420px;
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.genre-art-frame::before,
+.genre-art-frame::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    content: "";
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.genre-art-frame::before {
+    width: 310px;
+    height: 310px;
+}
+
+.genre-art-frame::after {
+    width: 235px;
+    height: 235px;
+}
+
+.genre-art-number {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.genre-art-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 155px;
+    height: 155px;
+
+    border-radius: 50%;
+    background: #a65c66;
+
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.genre-art-title {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    line-height: 1;
+}
+
+.genre-art-title span {
+    font-size: 12px;
+    letter-spacing: 6px;
+}
+
+.genre-art-title strong {
+    margin: 13px 0;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 400;
+}
+
+.genre-art-bottom {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.genre-art-caption {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 12px;
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.genre-hero-bottom {
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* Genre statistics */
+
+.genre-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    padding: 30px 7%;
+    background: var(--cream-dark);
+}
+
+.genre-stat {
+    text-align: center;
+    border-right: 1px solid var(--border);
+}
+
+.genre-stat:last-child {
+    border: none;
+}
+
+.genre-stat span {
+    color: var(--wine);
+    font-size: 36px;
+}
+
+.genre-stat p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* Genre discover */
+
+.genre-discover {
+    padding: 85px var(--page-padding);
+    background: var(--cream);
+}
+
+.genre-collection-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+}
+
+.genre-collection-heading h2,
+.genre-all-heading h2 {
+    margin: 19px 0 12px;
+
+    color: var(--wine-dark);
+    font-size: clamp(36px, 4.5vw, 57px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.05;
+}
+
+.genre-collection-heading h2 em {
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.genre-collection-heading p:not(.genre-section-label) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.genre-collection-index {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.genre-collection-index strong {
+    color: var(--wine);
+    font-size: 42px;
+    font-weight: 400;
+}
+
+
+/* Featured genre cards */
+
+.genre-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    margin: 38px 0 75px;
+}
+
+.genre-feature-card {
+    position: relative;
+    min-height: 165px;
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: var(--wine-dark);
+    background: var(--cream-dark);
+    border: 1px solid var(--border-light);
+
+    transition: var(--transition);
+}
+
+.genre-feature-card:nth-child(2n) {
+    background: #e8dcd2;
+}
+
+.genre-feature-card:hover,
+.genre-feature-card.selected {
+    transform: translateY(-5px);
+    background: #e5d5ca;
+    border-color: var(--wine);
+}
+
+.genre-card-number {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.genre-feature-card h3 {
+    margin: 8px 0 3px;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.genre-feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.genre-card-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+
+    color: var(--wine);
+    font-size: 20px;
+}
+
+
+/* All genres */
+
+.genre-all-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.genre-all-heading h2 {
+    font-size: 36px;
+}
+
+.genre-all-heading > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.genre-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 70px;
+}
+
+.genre-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 17px;
+
+    color: var(--wine-dark);
+    background: var(--paper);
+    border: 1px solid var(--border);
+
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.genre-chip span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.genre-chip:hover,
+.genre-chip.selected {
+    color: var(--white);
+    background: var(--wine);
+    border-color: var(--wine);
+    transform: translateY(-2px);
+}
+
+.genre-chip:hover span,
+.genre-chip.selected span {
+    color: #ead1d5;
+}
+
+
+/* Genre results */
+
+.genre-results {
+    scroll-margin-top: 30px;
+}
+
+.genre-results > .genre-collection-heading {
+    margin-bottom: 35px;
+}
+
+.genre-clear-filter {
+    display: inline-flex;
+    gap: 15px;
+
+    color: var(--wine);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+
+/* Genre movie cards */
+
+.genre-movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 23px;
+}
+
+.genre-movie-card {
+    min-width: 0;
+}
+
+.genre-movie-main-link {
+    display: block;
+    color: var(--ink);
+}
+
+.genre-movie-visual {
+    position: relative;
+    min-height: 285px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.genre-movie-card:nth-child(3n + 2) .genre-movie-visual {
+    background: #89565a;
+}
+
+.genre-movie-card:nth-child(3n) .genre-movie-visual {
+    background: #573842;
+}
+
+.genre-movie-visual::before,
+.genre-movie-visual::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    content: "";
+
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    transition: .5s ease;
+    z-index: -1;
+}
+
+.genre-movie-visual::before {
+    width: 215px;
+    height: 215px;
+}
+
+.genre-movie-visual::after {
+    width: 155px;
+    height: 155px;
+}
+
+.genre-movie-card:hover .genre-movie-visual::before {
+    transform: translate(-50%, -50%) scale(1.22);
+}
+
+.genre-movie-index {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+.genre-movie-monogram {
+    font-size: 105px;
+    font-style: italic;
+}
+
+.genre-movie-open {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    font-size: 20px;
+}
+
+.genre-movie-caption {
+    position: absolute;
+    right: 17px;
+    bottom: 16px;
+    left: 17px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.genre-movie-info {
+    padding: 17px 2px 0;
+}
+
+.genre-movie-meta,
+.genre-movie-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.genre-movie-info h3 {
+    margin: 13px 0 8px;
+
+    color: var(--wine-dark);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.genre-movie-info > p {
+    min-height: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.genre-movie-footer {
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.genre-movie-arrow {
+    color: var(--wine);
+    font-size: 18px;
+}
+
+
+/* Genre empty */
+
+.genre-empty-state {
+    padding: 70px 20px;
+
+    text-align: center;
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+}
+
+.genre-empty-state > span {
+    color: var(--wine);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.genre-empty-state h3 {
+    margin: 15px 0 10px;
+    color: var(--wine-dark);
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.genre-empty-state p {
+    color: var(--muted);
+}
+
+.genre-empty-state a {
+    display: inline-block;
+    margin-top: 20px;
+
+    color: var(--wine);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* Genre closing */
+
+.genre-statement {
+    position: relative;
+    padding: 95px var(--page-padding);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine-dark);
+}
+
+.genre-statement .genre-section-label {
+    color: #d9b4b2;
+}
+
+.genre-statement h2 {
+    position: relative;
+    z-index: 1;
+
+    margin: 25px 0;
+
+    font-size: clamp(48px, 6.5vw, 82px);
+    font-weight: 400;
+    letter-spacing: -2.5px;
+    line-height: 1;
+}
+
+.genre-statement h2 em {
+    color: #d9a9a8;
+    font-weight: 400;
+}
+
+.genre-statement > p:not(.genre-section-label) {
+    position: relative;
+    z-index: 1;
+
+    max-width: 520px;
+    color: #d7c5c3;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.genre-text-link {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    gap: 20px;
+
+    margin-top: 25px;
+    padding-bottom: 8px;
+
+    color: var(--cream);
+    border-bottom: 1px solid #d9a9a8;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.genre-statement-decoration {
+    position: absolute;
+    right: 5%;
+    bottom: -80px;
+    z-index: -1;
+
+    color: rgba(255,255,255,.045);
+    font-size: clamp(190px, 30vw, 400px);
+    font-style: italic;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   14. FEATURED PAGE
+========================================================= */
+
+.featured-page .featured-art-frame {
+    background: #673044;
+}
+
+.featured-page .featured-art-frame .home-art-circle {
+    background: #ad6d70;
+}
+
+.featured-intro {
+    background: var(--cream-dark);
+}
+
+.home-search-heading {
+    align-items: flex-end;
+}
+
+.featured-intro .home-search-heading > p {
+    max-width: 360px;
+}
+
+.featured-collection-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-top: 35px;
+}
+
+.featured-collection-link {
+    position: relative;
+    min-height: 175px;
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    color: var(--wine-dark);
+    background: var(--paper);
+    border: 1px solid var(--border);
+
+    transition: var(--transition);
+}
+
+.featured-collection-link:hover {
+    transform: translateY(-4px);
+    border-color: var(--wine);
+}
+
+.featured-collection-link > span:first-child {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+
+.featured-collection-link strong {
+    font-size: 27px;
+    font-weight: 400;
+}
+
+.featured-collection-link small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.featured-link-arrow {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+
+    color: var(--wine);
+    font-size: 22px;
+}
+
+.featured-collection {
+    padding-top: 75px;
+    padding-bottom: 85px;
+}
+
+.featured-popular {
+    background: var(--cream-dark);
+}
+
+.featured-movie-main-link {
+    display: block;
+    color: var(--ink);
+}
+
+.featured-rating {
+    position: absolute;
+    top: 15px;
+    right: 45px;
+
+    padding: 5px 9px;
+
+    color: var(--cream);
+    background: rgba(45, 15, 25, .32);
+
+    font-size: 11px;
+}
+
+.featured-statement {
+    background: var(--wine-dark);
+}
+
+
+/* =========================================================
+   15. SUGGESTED PAGE
+========================================================= */
+
+.suggested-page .suggested-art-frame {
+    background: #653044;
+}
+
+.suggested-page .suggested-art-frame .home-art-circle {
+    background: #a65d6a;
+}
+
+.suggested-statistics {
+    display: grid;
+    grid-template-columns: 1fr .45fr;
+    align-items: center;
+    gap: 30px;
+
+    padding: 38px var(--page-padding);
+    background: var(--cream-dark);
+}
+
+.suggested-stat-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.suggested-stat-main strong {
+    margin: 5px 0;
+
+    color: var(--wine);
+    font-size: clamp(48px, 7vw, 76px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.suggested-stat-main p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.suggested-stat-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.suggested-stat-decoration span {
+    color: var(--wine);
+    font-size: 30px;
+}
+
+.suggested-movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.suggested-recommendation-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 18px;
+    padding: 13px 14px;
+
+    background: var(--cream-dark);
+}
+
+.suggested-recommendation-count > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.suggested-recommendation-count > div span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.suggested-recommendation-count strong {
+    color: var(--wine);
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.suggested-count-symbol {
+    color: var(--wine);
+    font-size: 19px;
+}
+
+.suggested-statement {
+    background: var(--wine-dark);
+}
+
+
+/* =========================================================
+   16. ABOUT PAGE
+========================================================= */
+
+.about-page .about-art-frame {
+    background: #653044;
+}
+
+.about-page .about-art-frame .home-art-circle {
+    background: #a65d6a;
+}
+
+.about-overview {
+    background: var(--cream);
+}
+
+.about-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-top: 38px;
+}
+
+.about-stat-card {
+    min-height: 190px;
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+}
+
+.about-stat-card > span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.about-stat-card strong {
+    color: var(--wine);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.about-stat-card p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+
+/* About method */
+
+.about-method-section {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: clamp(35px, 7vw, 100px);
+
+    padding: 90px var(--page-padding);
+    background: var(--cream-dark);
+}
+
+.about-method-intro h2 {
+    margin: 20px 0;
+
+    color: var(--wine-dark);
+    font-size: clamp(38px, 4.5vw, 58px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.about-method-intro h2 em {
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.about-method-intro h3 {
+    margin: 25px 0 12px;
+    color: var(--wine);
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.about-method-intro > p:not(.home-section-label) {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* About timeline */
+
+.about-method-timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+.about-method-step {
+    display: grid;
+    grid-template-columns: 55px 1fr;
+    gap: 20px;
+
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-method-step:first-child {
+    padding-top: 0;
+}
+
+.about-method-number {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--cream);
+    background: var(--wine);
+
+    font-size: 15px;
+}
+
+.about-method-label {
+    color: var(--wine);
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+.about-method-step h3 {
+    margin: 8px 0;
+    color: var(--wine-dark);
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.about-method-step p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* About technology */
+
+.about-technology {
+    background: var(--cream);
+}
+
+.about-technology-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-top: 38px;
+}
+
+.about-tech-item {
+    min-height: 145px;
+    padding: 19px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    background: var(--cream-dark);
+    border: 1px solid var(--border-light);
+
+    transition: var(--transition);
+}
+
+.about-tech-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--wine);
+}
+
+.about-tech-item > span {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.about-tech-item strong {
+    color: var(--wine-dark);
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.about-tech-item small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.about-statement {
+    background: var(--wine-dark);
+}
+
+
+/* =========================================================
+   17. RECOMMENDATION DETAIL PAGE
+========================================================= */
+
+.recommendation-page .recommendation-hero {
+    background: var(--cream);
+}
+
+.recommendation-page .recommendation-selected-art {
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+}
+
+.recommendation-poster {
+    position: relative;
+    min-height: 420px;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.recommendation-poster::before,
+.recommendation-poster::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 250px;
+    height: 250px;
+
+    content: "";
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.recommendation-poster::after {
+    width: 180px;
+    height: 180px;
+}
+
+.recommendation-poster-label {
+    position: absolute;
+    top: 22px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.recommendation-poster-monogram {
+    font-size: 100px;
+    font-style: italic;
+}
+
+.recommendation-poster-bottom {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* Selected movie */
+
+.recommendation-selected {
+    padding: 75px var(--page-padding);
+    background: var(--cream-dark);
+}
+
+.recommendation-selected-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.recommendation-selected-heading h2 {
+    margin-top: 15px;
+    color: var(--wine-dark);
+    font-size: clamp(35px, 4vw, 48px);
+    font-weight: 400;
+}
+
+.recommendation-selected-heading h2 em {
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.selected-movie-card {
+    display: grid;
+    grid-template-columns: .55fr 1.45fr;
+    gap: 35px;
+
+    padding: 30px;
+
+    background: var(--paper);
+    border: 1px solid var(--border);
+}
+
+.selected-movie-symbol {
+    min-height: 245px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.selected-movie-symbol span {
+    font-size: 65px;
+    font-style: italic;
+}
+
+.selected-movie-symbol small {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.selected-movie-information {
+    align-self: center;
+}
+
+.selected-movie-information h2 {
+    margin: 10px 0;
+
+    color: var(--wine-dark);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.selected-genres {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.selected-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin: 18px 0;
+    color: var(--wine);
+    font-size: 13px;
+}
+
+.selected-description {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* Recommendation list */
+
+.recommendation-section {
+    background: var(--cream);
+}
+
+.recommendation-movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.recommendation-score {
+    margin-top: 18px;
+    padding: 13px 14px;
+    background: var(--cream-dark);
+}
+
+.recommendation-score-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.recommendation-score-heading span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.recommendation-score-heading strong {
+    color: var(--wine);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.recommendation-score-track {
+    height: 4px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #d8c9c1;
+}
+
+.recommendation-score-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--wine);
+}
+
+.recommendation-raters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 10px;
+    padding: 10px 14px;
+
+    background: var(--cream-dark);
+}
+
+.recommendation-raters span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.recommendation-raters strong {
+    color: var(--wine);
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.recommendation-statement {
+    background: var(--wine-dark);
+}
+
+.recommendation-not-found {
+    margin: 65px var(--page-padding);
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITY & INTERACTION
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--wine-light);
+    outline-offset: 4px;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   19. TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .navbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .navbar nav {
+        justify-content: flex-start;
+        gap: 10px 22px;
+    }
+
+    .home-hero-content,
+    .genre-hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .home-hero-art,
+    .genre-hero-art,
+    .recommendation-page .recommendation-selected-art {
+        justify-self: start;
+        max-width: 520px;
+    }
+
+    .home-movie-grid,
+    .genre-movie-grid,
+    .suggested-movie-grid,
+    .recommendation-movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-method-section {
+        grid-template-columns: 1fr;
+    }
+
+    .about-statistics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   20. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+        --page-padding: 20px;
+    }
+
+    .navbar-inner {
+        min-height: auto;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo-icon {
+        width: 33px;
+        height: 33px;
+        font-size: 20px;
+    }
+
+    .navbar nav {
+        width: 100%;
+        gap: 5px 17px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .home-hero,
+    .genre-hero {
+        padding-top: 18px;
+    }
+
+    .home-hero-top,
+    .home-hero-bottom,
+    .genre-hero-top,
+    .genre-hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .home-hero-content,
+    .genre-hero-content {
+        padding: 55px 0;
+        gap: 35px;
+    }
+
+    .home-hero-copy h1,
+    .genre-hero-copy h1 {
+        font-size: clamp(47px, 12vw, 64px);
+        letter-spacing: -2px;
+    }
+
+    .home-description,
+    .genre-description {
+        font-size: 14px;
+    }
+
+    .home-art-frame,
+    .genre-art-frame,
+    .recommendation-poster {
+        min-height: 340px;
+    }
+
+    .home-art-frame::before,
+    .genre-art-frame::before {
+        width: 260px;
+        height: 260px;
+    }
+
+    .home-art-frame::after,
+    .genre-art-frame::after {
+        width: 195px;
+        height: 195px;
+    }
+
+    .home-art-title strong,
+    .genre-art-title strong {
+        font-size: 43px;
+    }
+
+    .home-search-section,
+    .home-discover,
+    .genre-discover {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .home-search-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .home-search-heading h2,
+    .home-collection-heading h2,
+    .genre-collection-heading h2 {
+        font-size: 38px;
+    }
+
+    .home-search-form {
+        gap: 8px;
+        padding-left: 12px;
+    }
+
+    .home-search-form input {
+        font-size: 13px;
+    }
+
+    .home-search-form button {
+        min-width: 90px;
+        padding: 0 10px;
+        font-size: 9px;
+    }
+
+    .home-collection-heading,
+    .genre-collection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .home-collection-index,
+    .genre-collection-index {
+        align-items: flex-start;
+    }
+
+    .home-movie-grid,
+    .genre-movie-grid,
+    .suggested-movie-grid,
+    .recommendation-movie-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .home-movie-visual,
+    .genre-movie-visual {
+        min-height: 290px;
+    }
+
+    .home-statement,
+    .genre-statement {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .home-statement h2,
+    .genre-statement h2 {
+        font-size: 48px;
+        letter-spacing: -1.5px;
+    }
+
+    .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+
+    /* Genre */
+
+    .genre-statistics {
+        padding: 24px 10px;
+    }
+
+    .genre-stat span {
+        font-size: 27px;
+    }
+
+    .genre-stat p {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .genre-feature-grid {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+        margin-bottom: 55px;
+    }
+
+    .genre-feature-card {
+        min-height: 140px;
+    }
+
+    .genre-all-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .genre-all-heading h2 {
+        font-size: 34px;
+    }
+
+    .genre-list {
+        gap: 8px;
+        margin-bottom: 50px;
+    }
+
+    .genre-chip {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    /* Featured */
+
+    .featured-collection-links {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-collection-link {
+        min-height: 145px;
+    }
+
+    /* Suggested */
+
+    .suggested-statistics {
+        grid-template-columns: 1fr auto;
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .suggested-stat-main strong {
+        font-size: 50px;
+    }
+
+    .suggested-stat-decoration {
+        font-size: 8px;
+    }
+
+    /* About */
+
+    .about-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .about-stat-card {
+        min-height: 145px;
+    }
+
+    .about-method-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .about-method-intro h2 {
+        font-size: 42px;
+    }
+
+    .about-technology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-tech-item {
+        min-height: 130px;
+        padding: 14px;
+    }
+
+    .about-tech-item strong {
+        font-size: 19px;
+    }
+
+    /* Recommendation detail */
+
+    .recommendation-selected {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .recommendation-selected-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .selected-movie-card {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 18px;
+    }
+
+    .selected-movie-symbol {
+        min-height: 190px;
+    }
+
+    .selected-movie-information h2 {
+        font-size: 32px;
+    }
+
+    .recommendation-not-found {
+        margin: 35px 20px;
+    }
+
+}
+
+
+/* =========================================================
+   21. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .navbar nav {
+        gap: 5px 12px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .home-hero-top,
+    .home-hero-bottom,
+    .genre-hero-top,
+    .genre-hero-bottom {
+        font-size: 7px;
+    }
+
+    .home-hero-copy h1,
+    .genre-hero-copy h1 {
+        font-size: 45px;
+    }
+
+    .home-search-form button {
+        min-width: 76px;
+        font-size: 8px;
+    }
+
+    .about-technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

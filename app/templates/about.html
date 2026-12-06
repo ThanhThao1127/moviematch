@@ -1,0 +1,332 @@
+
+{% extends "base.html" %}
+
+{% block title %}Giới thiệu | MovieMatch{% endblock %}
+
+{% block content %}
+
+<div class="home-page about-page">
+
+    <!-- HERO -->
+    <section class="home-hero about-hero">
+
+        <div class="home-hero-top">
+            <span>THE STORY OF MOVIEMATCH</span>
+            <span>05 — ABOUT THE PROJECT</span>
+        </div>
+
+        <div class="home-hero-content">
+
+            <div class="home-hero-copy">
+
+                <p class="home-eyebrow">
+                    <span class="home-eyebrow-line"></span>
+                    ABOUT MOVIEMATCH
+                </p>
+
+                <h1>
+                    Điện ảnh
+                    <em>kết nối những sở thích.</em>
+                </h1>
+
+                <p class="home-description">
+                    MovieMatch là nền tảng khám phá và gợi ý phim,
+                    giúp người dùng tìm thấy những bộ phim có nội dung
+                    và sở thích đánh giá tương đồng.
+                </p>
+
+                <a href="#about-project" class="home-primary-button">
+                    KHÁM PHÁ DỰ ÁN <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="home-hero-art">
+
+                <div class="home-art-frame about-art-frame">
+
+                    <span class="home-art-number">
+                        MM — THE PROJECT
+                    </span>
+
+                    <div class="home-art-circle"></div>
+
+                    <div class="home-art-title">
+                        <span>THE LANGUAGE OF</span>
+                        <strong>CINEMA</strong>
+                        <span>CONNECTED BY SIMILAR TASTES</span>
+                    </div>
+
+                    <div class="home-art-bottom">
+                        <span>DISCOVER</span>
+                        <span>CONNECT</span>
+                        <span>RECOMMEND</span>
+                    </div>
+
+                </div>
+
+                <div class="home-art-caption">
+                    <span>MOVIEMATCH ARCHIVE</span>
+                    <span>EST. 2026</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="home-hero-bottom">
+            <span>MORE THAN JUST MOVIES</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT OVERVIEW -->
+    <section class="home-discover about-overview" id="about-project">
+
+        <div class="home-collection-heading">
+
+            <div>
+                <p class="home-section-label">
+                    01 / PROJECT OVERVIEW
+                </p>
+
+                <h2>
+                    Khám phá <em>MovieMatch.</em>
+                </h2>
+
+                <p>
+                    Một không gian kết nối những bộ phim
+                    thông qua sở thích và lịch sử đánh giá.
+                </p>
+            </div>
+
+            <div class="home-collection-index">
+                <strong>MM</strong>
+                <span>ARCHIVE</span>
+            </div>
+
+        </div>
+
+
+        <div class="about-statistics">
+
+            <div class="about-stat-card">
+                <span>01 / FILM DATABASE</span>
+                <strong>{{ movie_count }}</strong>
+                <p>BỘ PHIM</p>
+            </div>
+
+            <div class="about-stat-card">
+                <span>02 / SIMILARITY DATA</span>
+                <strong>{{ similarity_count }}</strong>
+                <p>CẶP PHIM TƯƠNG ĐỒNG</p>
+            </div>
+
+            <div class="about-stat-card">
+                <span>03 / GENRE ARCHIVE</span>
+                <strong>{{ genre_count }}</strong>
+                <p>THỂ LOẠI</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECOMMENDATION METHOD -->
+    <section class="about-method-section">
+
+        <div class="about-method-intro">
+
+            <p class="home-section-label">
+                02 / RECOMMENDATION METHOD
+            </p>
+
+            <h2>
+                Understanding
+                <em>similarity.</em>
+            </h2>
+
+            <h3>Item-Item Collaborative Filtering</h3>
+
+            <p>
+                MovieMatch sử dụng phương pháp lọc cộng tác dựa trên
+                sự tương đồng giữa các bộ phim.
+            </p>
+
+            <p>
+                Hệ thống phân tích lịch sử đánh giá của người dùng,
+                tính toán mức độ tương đồng giữa các phim và tạo ra
+                danh sách gợi ý cho từng lựa chọn.
+            </p>
+
+        </div>
+
+
+        <div class="about-method-timeline">
+
+            <div class="about-method-step">
+
+                <span class="about-method-number">01</span>
+
+                <div>
+                    <span class="about-method-label">DATA COLLECTION</span>
+
+                    <h3>Dữ liệu đánh giá</h3>
+
+                    <p>
+                        Thu thập các lượt đánh giá phim từ MovieLens.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="about-method-step">
+
+                <span class="about-method-number">02</span>
+
+                <div>
+                    <span class="about-method-label">SIMILARITY ANALYSIS</span>
+
+                    <h3>Tính độ tương đồng</h3>
+
+                    <p>
+                        Sử dụng Adjusted Cosine Similarity
+                        và Significance Weighting.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="about-method-step">
+
+                <span class="about-method-number">03</span>
+
+                <div>
+                    <span class="about-method-label">FILM RECOMMENDATION</span>
+
+                    <h3>Đề xuất phim</h3>
+
+                    <p>
+                        Trả về những bộ phim tương đồng
+                        với lựa chọn ban đầu.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="home-discover about-technology">
+
+        <div class="home-collection-heading">
+
+            <div>
+                <p class="home-section-label">
+                    03 / TECHNOLOGY STACK
+                </p>
+
+                <h2>
+                    Built with <em>technology.</em>
+                </h2>
+
+                <p>
+                    Những công nghệ được sử dụng để xây dựng
+                    và vận hành nền tảng MovieMatch.
+                </p>
+            </div>
+
+            <div class="home-collection-index">
+                <strong>07</strong>
+                <span>TOOLS</span>
+            </div>
+
+        </div>
+
+
+        <div class="about-technology-grid">
+
+            <div class="about-tech-item">
+                <span>01</span>
+                <strong>Python</strong>
+                <small>PROGRAMMING LANGUAGE</small>
+            </div>
+
+            <div class="about-tech-item">
+                <span>02</span>
+                <strong>FastAPI</strong>
+                <small>BACKEND FRAMEWORK</small>
+            </div>
+
+            <div class="about-tech-item">
+                <span>03</span>
+                <strong>PostgreSQL</strong>
+                <small>DATABASE</small>
+            </div>
+
+            <div class="about-tech-item">
+                <span>04</span>
+                <strong>Pandas</strong>
+                <small>DATA PROCESSING</small>
+            </div>
+
+            <div class="about-tech-item">
+                <span>05</span>
+                <strong>SciPy</strong>
+                <small>SCIENTIFIC COMPUTING</small>
+            </div>
+
+            <div class="about-tech-item">
+                <span>06</span>
+                <strong>Scikit-learn</strong>
+                <small>MACHINE LEARNING</small>
+            </div>
+
+            <div class="about-tech-item">
+                <span>07</span>
+                <strong>Jinja2</strong>
+                <small>TEMPLATE ENGINE</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+    <section class="home-statement about-statement">
+
+        <p class="home-section-label">
+            THE MOVIEMATCH EXPERIENCE
+        </p>
+
+        <h2>
+            Every taste.<br>
+            <em>Every story.</em>
+        </h2>
+
+        <p>
+            Bởi mỗi người đều có một thế giới điện ảnh riêng.
+            MovieMatch giúp bạn tìm thấy những câu chuyện
+            tiếp theo đáng để khám phá.
+        </p>
+
+        <a href="/" class="home-text-link">
+            BẮT ĐẦU KHÁM PHÁ <span>↗</span>
+        </a>
+
+        <span class="home-statement-decoration">M</span>
+
+    </section>
+
+</div>
+
+{% endblock %}
