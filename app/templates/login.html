@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng nhập | MovieMatch{% endblock %}
+
+{% block content %}
+<section class="account-editorial">
+
+    <div class="account-editorial-visual">
+        <div class="account-visual-overlay"></div>
+
+        <div class="account-visual-content">
+            <span class="account-eyebrow">MOVIEMATCH · YOUR CINEMA JOURNEY</span>
+
+            <h1>Welcome<br>back to<br><em>cinema.</em></h1>
+
+            <p>
+                Mỗi bộ phim là một thế giới mới.
+                Hãy tiếp tục khám phá những câu chuyện dành riêng cho bạn.
+            </p>
+
+            <span class="account-visual-index">MOVIEMATCH · EST. 2026</span>
+        </div>
+    </div>
+
+    <div class="account-editorial-content">
+
+        <span class="account-content-label">PERSONAL SPACE / LOGIN</span>
+
+        <div class="account-welcome">
+            <span class="account-small-label">WELCOME BACK</span>
+
+            <h2>Đăng<br><em>nhập.</em></h2>
+
+            <p class="account-intro">
+                Chào mừng bạn trở lại. Đăng nhập để tiếp tục hành trình khám phá thế giới điện ảnh.
+            </p>
+        </div>
+
+        {% if error %}
+        <div class="account-message">{{ error }}</div>
+        {% endif %}
+
+        {% if message %}
+        <div class="account-message">{{ message }}</div>
+        {% endif %}
+
+        <form action="/login" method="post" class="account-form">
+
+            <div class="account-field">
+                <label for="email">ĐỊA CHỈ EMAIL</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Nhập email của bạn"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="password">MẬT KHẨU</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Nhập mật khẩu"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="account-submit">
+                ĐĂNG NHẬP <span>↗</span>
+            </button>
+
+        </form>
+
+        <div class="account-links">
+            <a href="/forgot-password">Quên mật khẩu?</a>
+            <a href="/register">Chưa có tài khoản? Đăng ký</a>
+        </div>
+
+        <p class="account-bottom-note">
+            Một hành trình điện ảnh đang chờ bạn.
+        </p>
+
+    </div>
+</section>
+{% endblock %}

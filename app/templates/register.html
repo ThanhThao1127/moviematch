@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký | MovieMatch{% endblock %}
+
+{% block content %}
+<section class="account-editorial account-register-editorial">
+
+    <div class="account-editorial-visual">
+        <div class="account-visual-overlay"></div>
+
+        <div class="account-visual-content">
+            <span class="account-eyebrow">MOVIEMATCH · JOIN THE JOURNEY</span>
+
+            <h1>Your story<br>starts<br><em>here.</em></h1>
+
+            <p>
+                Khám phá những bộ phim mới, tìm thấy câu chuyện yêu thích
+                và tạo nên hành trình điện ảnh mang dấu ấn riêng của bạn.
+            </p>
+
+            <span class="account-visual-index">MOVIEMATCH · EST. 2026</span>
+        </div>
+    </div>
+
+    <div class="account-editorial-content">
+
+        <span class="account-content-label">PERSONAL SPACE / REGISTER</span>
+
+        <div class="account-welcome">
+            <span class="account-small-label">BECOME A MEMBER</span>
+
+            <h2>Tạo tài<br><em>khoản.</em></h2>
+
+            <p class="account-intro">
+                Chỉ cần một vài thông tin để bắt đầu hành trình khám phá thế giới điện ảnh cùng MovieMatch.
+            </p>
+        </div>
+
+        {% if error %}
+        <div class="account-message">{{ error }}</div>
+        {% endif %}
+
+        <form action="/register" method="post" class="account-form">
+
+            <div class="account-field">
+                <label for="full_name">HỌ VÀ TÊN</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Nhập họ và tên"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="email">ĐỊA CHỈ EMAIL</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Nhập email của bạn"
+                    maxlength="255"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="password">MẬT KHẨU</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Tạo mật khẩu (ít nhất 8 ký tự)"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="confirm_password">XÁC NHẬN MẬT KHẨU</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Nhập lại mật khẩu"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="account-form-divider">
+                <span>SECURITY INFORMATION</span>
+            </div>
+
+            <div class="account-field">
+                <label for="security_question">CÂU HỎI BẢO MẬT</label>
+                <select id="security_question" name="security_question" required>
+                    <option value="">Chọn câu hỏi bảo mật</option>
+                    <option value="Tên người bạn thân nhất của bạn là gì?">
+                        Tên người bạn thân nhất của bạn là gì?
+                    </option>
+                    <option value="Bạn sinh ra ở thành phố nào?">
+                        Bạn sinh ra ở thành phố nào?
+                    </option>
+                    <option value="Tên trường học đầu tiên của bạn là gì?">
+                        Tên trường học đầu tiên của bạn là gì?
+                    </option>
+                </select>
+            </div>
+
+            <div class="account-field">
+                <label for="security_answer">CÂU TRẢ LỜI BẢO MẬT</label>
+                <input
+                    type="text"
+                    id="security_answer"
+                    name="security_answer"
+                    placeholder="Nhập câu trả lời"
+                    maxlength="255"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="account-submit">
+                TẠO TÀI KHOẢN <span>↗</span>
+            </button>
+
+        </form>
+
+        <div class="account-links">
+            <a href="/login">Đã có tài khoản? Đăng nhập</a>
+        </div>
+
+        <p class="account-bottom-note">
+            Welcome to your personal cinema space.
+        </p>
+
+    </div>
+</section>
+{% endblock %}

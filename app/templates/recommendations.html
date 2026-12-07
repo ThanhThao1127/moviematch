@@ -72,7 +72,7 @@
 
 
     <!-- SELECTED MOVIE -->
-    <section class="recommendation-selected">
+    <section class="recommendation-selected" id="selected-movie">
 
         <div class="recommendation-selected-heading">
 
@@ -134,8 +134,10 @@
 
 
     <!-- RECOMMENDATION RESULTS -->
-    <section class="home-discover recommendation-section"
-             id="recommendation-results">
+    <section
+        class="home-discover recommendation-section"
+        id="recommendation-results"
+    >
 
         <div class="home-collection-heading">
 
@@ -171,7 +173,12 @@
 
             {% for item, score, common_raters in recommendations %}
 
-            <article class="home-movie-card recommendation-movie-card">
+            <!-- CLICKABLE MOVIE CARD -->
+            <a
+                href="/recommendations/{{ item.movie_id }}"
+                class="home-movie-card recommendation-movie-card"
+                aria-label="Khám phá phim {{ item.title }}"
+            >
 
                 <div class="home-movie-visual">
 
@@ -185,6 +192,7 @@
 
                     <div class="home-movie-visual-caption">
                         <span>MOVIEMATCH ARCHIVE</span>
+
                         <span>
                             ★ {{ "%.1f"|format(item.average_rating) }}
                         </span>
@@ -197,7 +205,10 @@
 
                     <div class="home-movie-meta">
                         <span>SIMILAR MOVIE</span>
-                        <span>{{ item.rating_count }} RATINGS</span>
+
+                        <span>
+                            {{ item.rating_count }} RATINGS
+                        </span>
                     </div>
 
                     <h3>{{ item.title }}</h3>
@@ -206,11 +217,16 @@
                         {{ item.genres or "Chưa phân loại" }}
                     </p>
 
+
+                    <!-- SIMILARITY SCORE -->
                     <div class="recommendation-score">
 
                         <div class="recommendation-score-heading">
                             <span>ĐỘ TƯƠNG ĐỒNG</span>
-                            <strong>{{ "%.3f"|format(score) }}</strong>
+
+                            <strong>
+                                {{ "%.3f"|format(score) }}
+                            </strong>
                         </div>
 
                         <div class="recommendation-score-track">
@@ -219,19 +235,31 @@
 
                     </div>
 
+
+                    <!-- COMMON RATERS -->
                     <div class="recommendation-raters">
+
                         <span>NGƯỜI ĐÁNH GIÁ CHUNG</span>
-                        <strong>{{ common_raters }}</strong>
+
+                        <strong>
+                            {{ common_raters }}
+                        </strong>
+
                     </div>
 
+
+                    <!-- CARD FOOTER -->
                     <div class="home-movie-footer">
+
                         <span>MOVIEMATCH RECOMMENDATION</span>
+
                         <span class="home-movie-arrow">↗</span>
+
                     </div>
 
                 </div>
 
-            </article>
+            </a>
 
             {% endfor %}
 
@@ -240,6 +268,7 @@
 
         {% else %}
 
+        <!-- EMPTY STATE -->
         <div class="home-empty-state">
 
             <span>NO RECOMMENDATIONS FOUND</span>
@@ -288,6 +317,7 @@
 
     {% else %}
 
+    <!-- MOVIE NOT FOUND -->
     <div class="home-empty-state recommendation-not-found">
 
         <span>MOVIEMATCH ARCHIVE</span>
@@ -306,5 +336,18 @@
     {% endif %}
 
 </div>
+{% if movie %}
+<script>
+    window.addEventListener("load", function () {
+        const selectedMovie = document.getElementById("selected-movie");
 
+        if (selectedMovie) {
+            selectedMovie.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+</script>
+{% endif %}
 {% endblock %}

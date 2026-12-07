@@ -1,0 +1,79 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}Tài khoản | MovieMatch{% endblock %}
+
+{% block content %}
+<section class="account-editorial">
+    <div class="account-editorial-visual">
+        <div class="account-visual-overlay"></div>
+        <div class="account-visual-content">
+            <span class="account-eyebrow">YOUR CINEMA JOURNEY</span>
+            <h1>Every story<br>begins with<br><em>you.</em></h1>
+            <p>Không chỉ là những bộ phim. Đây là nơi lưu giữ hành trình khám phá điện ảnh của riêng bạn.</p>
+            <span class="account-visual-index">MOVIEMATCH · EST. 2026</span>
+        </div>
+    </div>
+
+    <div class="account-editorial-content">
+        <span class="account-content-label">PERSONAL SPACE</span>
+
+        {% if current_user %}
+            <div class="account-welcome">
+                <span class="account-small-label">WELCOME BACK</span>
+                <h2>Xin chào,<br><em>{{ current_user.full_name }}</em></h2>
+                <p class="account-intro">
+                    Rất vui khi bạn tiếp tục hành trình khám phá những câu chuyện điện ảnh cùng MovieMatch.
+                </p>
+            </div>
+
+            <div class="account-information">
+                <div class="account-information-item">
+                    <span>HỌ VÀ TÊN</span>
+                    <strong>{{ current_user.full_name }}</strong>
+                </div>
+
+                <div class="account-information-item">
+                    <span>ĐỊA CHỈ EMAIL</span>
+                    <strong>{{ current_user.email }}</strong>
+                </div>
+            </div>
+
+            <div class="account-editorial-actions">
+                <a href="/change-password" class="account-primary-link">
+                    ĐỔI MẬT KHẨU <span>↗</span>
+                </a>
+
+                <form action="/logout" method="post">
+                    <button type="submit" class="account-secondary-link">
+                        ĐĂNG XUẤT
+                    </button>
+                </form>
+            </div>
+
+        {% else %}
+            <div class="account-welcome">
+                <span class="account-small-label">WELCOME TO MOVIEMATCH</span>
+                <h2>Điện ảnh<br>theo cách<br><em>của bạn.</em></h2>
+                <p class="account-intro">
+                    Tạo tài khoản để bắt đầu hành trình khám phá, tìm kiếm và lưu giữ những bộ phim phù hợp với sở thích của bạn.
+                </p>
+            </div>
+
+            <div class="account-editorial-actions">
+                <a href="/login" class="account-primary-link">
+                    ĐĂNG NHẬP <span>↗</span>
+                </a>
+
+                <a href="/register" class="account-secondary-link account-register-link">
+                    TẠO TÀI KHOẢN
+                </a>
+            </div>
+
+            <p class="account-bottom-note">
+                Một thế giới điện ảnh đang chờ bạn khám phá.
+            </p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

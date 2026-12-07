@@ -29,6 +29,15 @@
             <a href="/featured" class="{% if request.url.path == '/featured' %}active{% endif %}">Phim nổi bật</a>
             <a href="/suggested" class="{% if request.url.path == '/suggested' %}active{% endif %}">Phim được gợi ý</a>
             <a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}">Giới thiệu</a>
+
+            <a href="/account"
+               class="{% if request.url.path.startswith('/account') or request.url.path.startswith('/login') or request.url.path.startswith('/register') or request.url.path.startswith('/forgot-password') %}active{% endif %}">
+                {% if current_user %}
+                    Tài khoản
+                {% else %}
+                    Tài khoản
+                {% endif %}
+            </a>
         </nav>
     </div>
 </header>

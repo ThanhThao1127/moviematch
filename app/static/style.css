@@ -2742,3 +2742,493 @@ a {
     }
 
 }
+
+/* =========================================================
+   21. ACCOUNT - EDITORIAL LUXURY
+========================================================= */
+
+.account-editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 690px;
+    margin: 55px auto 90px;
+    max-width: 1440px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+}
+
+/* LEFT VISUAL */
+
+.account-editorial-visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 690px;
+    padding: clamp(35px, 6vw, 75px);
+    overflow: hidden;
+    color: #fff;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20, 15, 17, 0.08) 0%,
+            rgba(20, 15, 17, 0.35) 45%,
+            rgba(20, 15, 17, 0.88) 100%
+        ),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85")
+        center / cover no-repeat;
+}
+
+.account-visual-overlay {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+.account-visual-content {
+    position: relative;
+    z-index: 1;
+    max-width: 470px;
+}
+
+.account-visual-content .account-eyebrow {
+    color: #e5c9bb;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.account-visual-content h1 {
+    margin: 28px 0 22px;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -2px;
+}
+
+.account-visual-content h1 em {
+    color: #d9b6a4;
+    font-weight: 400;
+}
+
+.account-visual-content p {
+    max-width: 360px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.account-visual-index {
+    display: block;
+    margin-top: 55px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+/* RIGHT CONTENT */
+
+.account-editorial-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(35px, 6vw, 85px);
+}
+
+.account-content-label {
+    display: block;
+    margin-bottom: 75px;
+    color: var(--wine);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.account-small-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.account-welcome h2 {
+    margin: 20px 0;
+    color: var(--wine-dark);
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 4vw, 57px);
+    font-weight: 400;
+    line-height: 1.12;
+}
+
+.account-welcome h2 em {
+    color: var(--wine);
+    font-weight: 400;
+}
+
+.account-intro {
+    max-width: 390px;
+    margin-bottom: 38px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* PROFILE INFORMATION */
+
+.account-information {
+    margin: 15px 0 35px;
+    border-top: 1px solid var(--border);
+}
+
+.account-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.account-information-item span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.account-information-item strong {
+    color: var(--wine-dark);
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* ACTIONS */
+
+.account-editorial-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.account-editorial-actions form {
+    margin: 0;
+}
+
+.account-primary-link,
+.account-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    min-width: 220px;
+    min-height: 52px;
+    padding: 15px 20px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.account-primary-link {
+    color: #fff;
+    background: var(--wine);
+    border: 1px solid var(--wine);
+}
+
+.account-primary-link:hover {
+    color: #fff;
+    background: var(--wine-dark);
+    border-color: var(--wine-dark);
+}
+
+.account-primary-link span {
+    font-size: 17px;
+}
+
+.account-secondary-link {
+    color: var(--wine);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.account-secondary-link:hover {
+    color: #fff;
+    background: var(--wine);
+    border-color: var(--wine);
+}
+
+.account-register-link {
+    text-decoration: none;
+}
+
+.account-bottom-note {
+    margin-top: 65px;
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .account-editorial {
+        grid-template-columns: 0.9fr 1.1fr;
+        margin: 35px 20px 65px;
+    }
+
+    .account-editorial-visual {
+        min-height: 620px;
+        padding: 35px;
+    }
+
+    .account-editorial-content {
+        padding: 35px;
+    }
+
+    .account-content-label {
+        margin-bottom: 55px;
+    }
+}
+
+@media (max-width: 650px) {
+    .account-editorial {
+        grid-template-columns: 1fr;
+        margin: 20px 15px 55px;
+    }
+
+    .account-editorial-visual {
+        min-height: 430px;
+        padding: 35px 28px;
+    }
+
+    .account-visual-content h1 {
+        font-size: 55px;
+    }
+
+    .account-visual-index {
+        margin-top: 35px;
+    }
+
+    .account-editorial-content {
+        padding: 40px 28px 50px;
+    }
+
+    .account-content-label {
+        margin-bottom: 45px;
+    }
+
+    .account-welcome h2 {
+        font-size: 43px;
+    }
+
+    .account-bottom-note {
+        margin-top: 45px;
+    }
+}
+
+/* ACCOUNT RECOVERY PAGE */
+
+.account-recovery-editorial {
+    align-items: stretch;
+}
+
+.account-recovery-editorial .account-editorial-visual {
+    position: sticky;
+    top: 20px;
+    height: calc(100vh - 40px);
+    min-height: 650px;
+    max-height: 850px;
+}
+
+.account-recovery-editorial .account-editorial-content {
+    justify-content: flex-start;
+}
+
+.account-recovery-editorial .account-content-label {
+    margin-bottom: 45px;
+}
+
+.account-recovery-editorial .account-form-divider {
+    margin-top: 8px;
+}
+
+.account-recovery-editorial .account-form .account-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    cursor: pointer;
+}
+
+.account-recovery-editorial .account-form .account-submit span {
+    font-size: 17px;
+}
+
+@media (max-width: 900px) {
+    .account-recovery-editorial .account-editorial-visual {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: 620px;
+    }
+}
+
+@media (max-width: 650px) {
+    .account-recovery-editorial .account-editorial-visual {
+        min-height: 400px;
+    }
+
+    .account-recovery-editorial .account-content-label {
+        margin-bottom: 35px;
+    }
+}
+
+/* =========================================================
+   22. ACCOUNT FORM ELEMENTS - FIX
+========================================================= */
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.account-field label {
+    color: var(--wine-dark);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+.account-field input,
+.account-field select {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.account-field input::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+.account-field input:focus,
+.account-field select:focus {
+    background: var(--paper);
+    border-color: var(--wine);
+}
+
+.account-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 8px;
+    padding: 15px 20px;
+    color: var(--white);
+    background: var(--wine);
+    border: 1px solid var(--wine);
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-submit:hover {
+    color: var(--white);
+    background: var(--wine-dark);
+    border-color: var(--wine-dark);
+}
+
+.account-submit span {
+    font-size: 17px;
+}
+
+.account-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.account-links a {
+    color: var(--wine);
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.account-links a:hover {
+    color: var(--wine-dark);
+    text-decoration: underline;
+}
+
+.account-message {
+    margin-bottom: 22px;
+    padding: 14px 17px;
+    color: var(--wine-dark);
+    background: var(--cream-dark);
+    border-left: 3px solid var(--wine);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.account-security-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .account-links {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* Suggested movie card clickable */
+
+.suggested-movie-card {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.suggested-movie-card:hover {
+    color: var(--ink);
+}
+
+.suggested-movie-card:focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 5px;
+}
+
+.suggested-movie-card .home-movie-arrow {
+    display: inline-block;
+}
+#selected-movie {
+    scroll-margin-top: 30px;
+}

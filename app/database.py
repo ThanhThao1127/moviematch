@@ -16,21 +16,13 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise RuntimeError(
         "Chưa cấu hình DATABASE_URL. "
-        "Hãy tạo file .env từ .env.example."
+        "Hãy kiểm tra file .env."
     )
 
-if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace(
-        "postgres://",
-        "postgresql+psycopg://",
-        1,
-    )
-elif DATABASE_URL.startswith("postgresql://"):
-    DATABASE_URL = DATABASE_URL.replace(
-        "postgresql://",
-        "postgresql+psycopg://",
-        1,
-    )
+
+# =========================================================
+# KẾT NỐI DATABASE
+# =========================================================
 
 engine = create_engine(
     DATABASE_URL,
@@ -38,6 +30,7 @@ engine = create_engine(
     pool_size=5,
     max_overflow=2,
 )
+
 
 SessionLocal = sessionmaker(
     bind=engine,
@@ -48,8 +41,13 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
+# =========================================================
+# DATABASE SESSION
+# =========================================================
+
 def get_db():
     db = SessionLocal()
+
     try:
         yield db
     finally:

@@ -139,73 +139,67 @@
 
             {% for movie in movies %}
 
-            <article class="home-movie-card suggested-movie-card">
 
-                <div class="home-movie-visual">
+<a
+    href="/recommendations/{{ movie.movie_id }}"
+    class="home-movie-card suggested-movie-card"
+    aria-label="Khám phá phim {{ movie.title }}"
+>
 
-                    <span class="home-movie-index">
-                        COMMUNITY PICK / {{ "%02d"|format(loop.index) }}
-                    </span>
+    <div class="home-movie-visual">
 
-                    <span class="home-movie-monogram">M</span>
+        <span class="home-movie-index">
+            COMMUNITY PICK / {{ "%02d"|format(loop.index) }}
+        </span>
 
-                    <span class="home-movie-open">↗</span>
+        <span class="home-movie-monogram">M</span>
 
-                    <div class="home-movie-visual-caption">
-                        <span>MOVIEMATCH ARCHIVE</span>
-                        <span>
-                            ★ {{ "%.1f"|format(movie.average_rating) }}
-                        </span>
-                    </div>
+        <span class="home-movie-open">↗</span>
 
-                </div>
+        <div class="home-movie-visual-caption">
+            <span>MOVIEMATCH ARCHIVE</span>
+            <span>
+                ★ {{ "%.1f"|format(movie.average_rating) }}
+            </span>
+        </div>
 
+    </div>
 
-                <div class="home-movie-info">
+    <div class="home-movie-info">
 
-                    <div class="home-movie-meta">
-                        <span>RECOMMENDED MOVIE</span>
-                        <span>{{ movie.rating_count }} RATINGS</span>
-                    </div>
+        <div class="home-movie-meta">
+            <span>RECOMMENDED MOVIE</span>
+            <span>{{ movie.rating_count }} RATINGS</span>
+        </div>
 
-                    <h3>{{ movie.title }}</h3>
+        <h3>{{ movie.title }}</h3>
 
-                    <p class="home-movie-genres">
-                        {{ movie.genres or "Chưa phân loại" }}
-                    </p>
+        <p class="home-movie-genres">
+            {{ movie.genres or "Chưa phân loại" }}
+        </p>
 
+        <div class="suggested-recommendation-count">
 
-                    <div class="suggested-recommendation-count">
+            <div>
+                <span>ĐƯỢC GỢI Ý</span>
+                <strong>
+                    {{ movie.recommendation_count }}
+                </strong>
+            </div>
 
-                        <div>
-                            <span>ĐƯỢC GỢI Ý</span>
-                            <strong>
-                                {{ movie.recommendation_count }}
-                            </strong>
-                        </div>
+            <span class="suggested-count-symbol">✦</span>
 
-                        <span class="suggested-count-symbol">✦</span>
+        </div>
 
-                    </div>
+        <div class="home-movie-footer">
+            <span>EXPLORE SIMILAR FILMS</span>
+            <span class="home-movie-arrow">↗</span>
+        </div>
 
+    </div>
 
-                    <div class="home-movie-footer">
+</a>
 
-                        <span>EXPLORE SIMILAR FILMS</span>
-
-                        <a
-                            href="/recommendations/{{ movie.movie_id }}"
-                            class="home-movie-arrow"
-                            aria-label="Khám phá phim tương tự"
-                        >
-                            ↗
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </article>
 
             {% endfor %}
 

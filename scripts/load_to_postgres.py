@@ -1,6 +1,6 @@
-
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 import pandas as pd
 import psycopg
@@ -12,7 +12,7 @@ DATA_DIR = BASE_DIR / "data"
 MOVIES_PATH = DATA_DIR / "movies_ready.csv"
 SIMILARITIES_PATH = DATA_DIR / "similarities_ready.csv"
 SCHEMA_PATH = BASE_DIR / "scripts" / "schema.sql"
-
+load_dotenv(BASE_DIR / ".env.neon", override=True)
 
 def get_database_url():
     url = os.getenv("DATABASE_URL")
