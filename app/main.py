@@ -21,7 +21,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
-from app.database import get_db, SessionLocal
+from app.database import get_db, SessionLocal, Base, engine
 from app.models import (
     Movie,
     MovieSimilarity,
@@ -55,7 +55,13 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# =========================================================
+# KHỞI TẠO CÁC BẢNG DATABASE CÒN THIẾU
+# =========================================================
 
+@app.on_event("startup")
+def create_database_tables():
+    Base.metadata.create_all(bind=engine)
 # =========================================================
 # 2. MIDDLEWARE QUẢN LÝ NGƯỜI DÙNG
 # =========================================================
