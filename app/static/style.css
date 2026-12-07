@@ -2774,7 +2774,7 @@ a {
             rgba(20, 15, 17, 0.35) 45%,
             rgba(20, 15, 17, 0.88) 100%
         ),
-        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85")
+        url("/static/images/account-cinema.jfif")
         center / cover no-repeat;
 }
 
