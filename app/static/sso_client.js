@@ -1,5 +1,5 @@
-/* ================= SSO SHARED CLIENT (da2 / da3 / da4) ================= */
-const SSO_BASE_URL = "http://127.0.0.1:8010";
+/* ================= SSO SHARED CLIENT (da4) ================= */
+const SSO_BASE_URL = "https://central-sso.onrender.com";
 const APP_ID = "da4";
 
 const SSO_KEYS = {
@@ -24,6 +24,8 @@ function clearSsoSession() {
     localStorage.removeItem(SSO_KEYS.userId);
     localStorage.removeItem(SSO_KEYS.username);
     localStorage.removeItem(SSO_KEYS.role);
+    localStorage.removeItem("sso_user");
+    localStorage.removeItem("username");
 }
 
 function buildAuthHeaders(extraHeaders = {}) {
@@ -50,8 +52,12 @@ function logoutSso(onAfterLogout) {
 }
 
 function renderSsoUserUI() {
-    const displayName = localStorage.getItem(SSO_KEYS.username) || "Khách";
-    const isLoggedIn = Boolean(getSsoToken());
+    const token = getSsoToken();
+    const displayName =
+        localStorage.getItem(SSO_KEYS.username) ||
+        localStorage.getItem("username") ||
+        "Khách";
+    const isLoggedIn = Boolean(token) && displayName !== "Khách";
 
     document.querySelectorAll("[data-sso-username]").forEach((el) => {
         el.textContent = displayName;
@@ -62,6 +68,23 @@ function renderSsoUserUI() {
     document.querySelectorAll("[data-sso-logout-btn]").forEach((el) => {
         el.style.display = isLoggedIn ? "" : "none";
     });
+}
+
+async function syncBackendSsoSession(token) {
+    if (!token) return false;
+    try {
+        const res = await fetch("/api/auth/sso-session", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+        });
+        return res.ok;
+    } catch (_) {
+        return false;
+    }
 }
 
 async function initSsoSession() {
@@ -99,13 +122,15 @@ async function initSsoSession() {
 
         localStorage.setItem(SSO_KEYS.userId, String(me.id ?? me.user_id ?? ""));
         localStorage.setItem(SSO_KEYS.username, uname);
+        localStorage.setItem("username", uname);
         localStorage.setItem(SSO_KEYS.role, me.role || "user");
 
+        await syncBackendSsoSession(token);
         renderSsoUserUI();
         return { authenticated: true, user: me };
     } catch (err) {
         console.warn("Không gọi được /api/auth/me từ SSO:", err);
         renderSsoUserUI();
-        return { authenticated: true, user: null };
+        return { authenticated: Boolean(token), user: null };
     }
 }
