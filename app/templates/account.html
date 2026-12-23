@@ -1,4 +1,3 @@
- 
 {% extends "base.html" %}
 
 {% block title %}Tài khoản | MovieMatch{% endblock %}
@@ -18,10 +17,13 @@
     <div class="account-editorial-content">
         <span class="account-content-label">PERSONAL SPACE</span>
 
-        {% if current_user %}
+        {% set initial_name = (current_user.full_name or current_user.username) if current_user else "" %}
+        {% set initial_email = (current_user.email or "") if current_user else "" %}
+
+        <div id="accountLoggedInView" style="{% if not current_user %}display:none;{% endif %}">
             <div class="account-welcome">
                 <span class="account-small-label">WELCOME BACK</span>
-                <h2>Xin chào,<br><em>{{ current_user.full_name }}</em></h2>
+                <h2>Xin chào,<br><em id="accWelcomeName">{{ initial_name }}</em></h2>
                 <p class="account-intro">
                     Rất vui khi bạn tiếp tục hành trình khám phá những câu chuyện điện ảnh cùng MovieMatch.
                 </p>
@@ -30,12 +32,12 @@
             <div class="account-information">
                 <div class="account-information-item">
                     <span>HỌ VÀ TÊN</span>
-                    <strong>{{ current_user.full_name }}</strong>
+                    <strong id="accFullName">{{ initial_name }}</strong>
                 </div>
 
-                <div class="account-information-item">
+                <div class="account-information-item" id="accEmailRow" style="{% if not initial_email %}display:none;{% endif %}">
                     <span>ĐỊA CHỈ EMAIL</span>
-                    <strong>{{ current_user.email }}</strong>
+                    <strong id="accEmail">{{ initial_email }}</strong>
                 </div>
             </div>
 
@@ -44,14 +46,13 @@
                     ĐỔI MẬT KHẨU <span>↗</span>
                 </a>
 
-                <form action="/logout" method="post">
-                    <button type="submit" class="account-secondary-link">
-                        ĐĂNG XUẤT
-                    </button>
-                </form>
+                <button type="button" class="account-secondary-link" onclick="handleMovieMatchLogout()">
+                    ĐĂNG XUẤT
+                </button>
             </div>
+        </div>
 
-        {% else %}
+        <div id="accountGuestView" style="{% if current_user %}display:none;{% endif %}">
             <div class="account-welcome">
                 <span class="account-small-label">WELCOME TO MOVIEMATCH</span>
                 <h2>Điện ảnh<br>theo cách<br><em>của bạn.</em></h2>
@@ -73,7 +74,45 @@
             <p class="account-bottom-note">
                 Một thế giới điện ảnh đang chờ bạn khám phá.
             </p>
-        {% endif %}
+        </div>
     </div>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const hasServerUser = {{ "true" if current_user else "false" }};
+  if (hasServerUser) return;
+
+  const loggedInEl = document.getElementById("accountLoggedInView");
+  const guestEl = document.getElementById("accountGuestView");
+  const welcomeNameEl = document.getElementById("accWelcomeName");
+  const fullNameEl = document.getElementById("accFullName");
+  const emailRowEl = document.getElementById("accEmailRow");
+  const emailEl = document.getElementById("accEmail");
+
+  if (typeof initSsoSession !== "function") return;
+  const state = await initSsoSession();
+
+  if (state && state.authenticated) {
+    const userObj = state.user || {};
+    const displayName =
+      userObj.full_name ||
+      userObj.username ||
+      localStorage.getItem("username") ||
+      document.querySelector("[data-sso-username]")?.textContent?.trim() ||
+      "Tài khoản";
+    const emailVal = userObj.email || "";
+
+    if (welcomeNameEl) welcomeNameEl.textContent = displayName;
+    if (fullNameEl) fullNameEl.textContent = displayName;
+    if (emailVal && emailEl && emailRowEl) {
+      emailEl.textContent = emailVal;
+      emailRowEl.style.display = "";
+    }
+
+    if (guestEl) guestEl.style.display = "none";
+    if (loggedInEl) loggedInEl.style.display = "";
+  }
+});
+</script>
 {% endblock %}

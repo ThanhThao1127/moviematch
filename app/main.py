@@ -1,5 +1,5 @@
-
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -38,8 +38,14 @@ from app.auth import router as auth_router
 # =========================================================
 
 BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent
 
-load_dotenv(BASE_DIR.parent / ".env")
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from sso_guard import verify_da4
+
+load_dotenv(PROJECT_ROOT / ".env")
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
@@ -61,7 +67,12 @@ app = FastAPI(
 
 @app.on_event("startup")
 def create_database_tables():
-    Base.metadata.create_all(bind=engine)
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception as exc:
+        print("Lỗi khởi tạo bảng DB MovieMatch:", exc)
+
+
 # =========================================================
 # 2. MIDDLEWARE QUẢN LÝ NGƯỜI DÙNG
 # =========================================================
@@ -86,6 +97,9 @@ class LoadCurrentUserMiddleware(BaseHTTPMiddleware):
                 if request.state.current_user is None:
                     request.session.clear()
 
+            except Exception as exc:
+                print("Lỗi đọc user từ DB:", exc)
+
             finally:
                 db.close()
 
@@ -94,14 +108,7 @@ class LoadCurrentUserMiddleware(BaseHTTPMiddleware):
         return response
 
 
-# SessionMiddleware phải được thêm trước
-# LoadCurrentUserMiddleware để session được khởi tạo trước.
-
-# Đăng ký middleware đọc thông tin người dùng trước
 app.add_middleware(LoadCurrentUserMiddleware)
-
-# SessionMiddleware phải được thêm sau
-# để nó nằm bên ngoài và khởi tạo session trước.
 app.add_middleware(
     SessionMiddleware,
     secret_key=SECRET_KEY,
@@ -128,12 +135,14 @@ app.include_router(auth_router)
 # =========================================================
 
 def inject_current_user(request: Request):
+    current_user = getattr(
+        request.state,
+        "current_user",
+        None,
+    )
     return {
-        "current_user": getattr(
-            request.state,
-            "current_user",
-            None,
-        )
+        "current_user": current_user,
+        "guest_mode": current_user is None,
     }
 
 
@@ -212,22 +221,29 @@ def health_check(db: Session = Depends(get_db)):
     Kiểm tra trạng thái hoạt động của MovieMatch.
     """
 
-    movie_count = (
-        db.query(func.count(Movie.movie_id))
-        .scalar()
-    )
+    try:
+        movie_count = (
+            db.query(func.count(Movie.movie_id))
+            .scalar()
+        )
 
-    similarity_count = (
-        db.query(func.count(MovieSimilarity.id))
-        .scalar()
-    )
+        similarity_count = (
+            db.query(func.count(MovieSimilarity.id))
+            .scalar()
+        )
 
-    return {
-        "status": "healthy",
-        "service": "MovieMatch",
-        "movies": movie_count,
-        "similarity_pairs": similarity_count,
-    }
+        return {
+            "status": "healthy",
+            "service": "MovieMatch",
+            "movies": movie_count,
+            "similarity_pairs": similarity_count,
+        }
+    except Exception as exc:
+        return {
+            "status": "degraded",
+            "service": "MovieMatch",
+            "db_error": str(exc),
+        }
 
 
 # =========================================================
@@ -240,27 +256,22 @@ def home(
     keyword: str = "",
     db: Session = Depends(get_db),
 ):
-    """
-    Trang chủ:
-    - Hiển thị danh sách phim.
-    - Tìm kiếm phim theo từ khóa.
-    - Lưu lịch sử tìm kiếm theo tài khoản.
-    """
-
     if keyword.strip():
-
         cleaned_keyword = keyword.strip()
+        user_id = request.session.get("user_id")
 
-        # Lưu lịch sử tìm kiếm
-        search_record = SearchHistory(
-            user_id=request.session.get("user_id"),
-            keyword=cleaned_keyword,
-        )
+        if user_id is not None:
+            try:
+                search_record = SearchHistory(
+                    user_id=user_id,
+                    keyword=cleaned_keyword,
+                )
+                db.add(search_record)
+                db.commit()
+            except Exception as exc:
+                db.rollback()
+                print("Lỗi lưu SearchHistory:", exc)
 
-        db.add(search_record)
-        db.commit()
-
-        # Thực hiện tìm kiếm phim
         results = queries.search_movies(
             db,
             cleaned_keyword,
@@ -295,15 +306,8 @@ def genres_page(
     genre: str = "",
     db: Session = Depends(get_db),
 ):
-    """
-    Hiển thị danh sách thể loại và phim theo thể loại.
-    """
-
     all_movies = get_movie_catalog(db)
-
-    genre_statistics = get_genre_statistics(
-        all_movies
-    )
+    genre_statistics = get_genre_statistics(all_movies)
 
     if genre:
         filtered_movies = [
@@ -311,7 +315,6 @@ def genres_page(
             for movie in all_movies
             if genre in (movie.genres or "").split("|")
         ]
-
     else:
         filtered_movies = all_movies
 
@@ -344,21 +347,13 @@ def genres_page(
 # 9. TRANG PHIM NỔI BẬT
 # =========================================================
 
-
 @app.get("/featured", response_class=HTMLResponse)
 def featured_page(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    """
-    Hiển thị hai bộ sưu tập:
-    - Top Rated: Phim có điểm đánh giá cao.
-    - Most Reviewed: Phim có nhiều lượt đánh giá.
-    """
-
     movies = get_movie_catalog(db)
 
-    # Bộ sưu tập phim được đánh giá cao
     top_rated_movies = sorted(
         movies,
         key=lambda movie: (
@@ -368,7 +363,6 @@ def featured_page(
         reverse=True,
     )[:12]
 
-    # Bộ sưu tập phim có nhiều lượt đánh giá
     most_reviewed_movies = sorted(
         movies,
         key=lambda movie: (
@@ -403,11 +397,6 @@ def suggested_page(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    """
-    Hiển thị những bộ phim thường xuyên
-    xuất hiện trong danh sách gợi ý.
-    """
-
     suggestion_counts = (
         db.query(
             MovieSimilarity.similar_movie_id,
@@ -473,10 +462,6 @@ def about_page(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    """
-    Trang giới thiệu MovieMatch và thống kê dữ liệu.
-    """
-
     movie_count = (
         db.query(func.count(Movie.movie_id))
         .scalar()
@@ -488,10 +473,7 @@ def about_page(
     )
 
     all_movies = get_movie_catalog(db)
-
-    genre_statistics = get_genre_statistics(
-        all_movies
-    )
+    genre_statistics = get_genre_statistics(all_movies)
 
     return templates.TemplateResponse(
         "about.html",
@@ -517,14 +499,6 @@ def recommendations_page(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    """
-    Hiển thị thông tin chi tiết của một bộ phim
-    và danh sách phim tương tự.
-
-    Đồng thời lưu lịch sử xem chi tiết phim
-    theo tài khoản đang đăng nhập.
-    """
-
     movie = (
         db.query(Movie)
         .filter(Movie.movie_id == movie_id)
@@ -537,23 +511,25 @@ def recommendations_page(
             detail="Không tìm thấy phim",
         )
 
-    # Lưu lịch sử xem chi tiết phim
-    view_record = MovieViewHistory(
-        user_id=request.session.get("user_id"),
-        movie_id=movie_id,
-    )
+    user_id = request.session.get("user_id")
+    if user_id is not None:
+        try:
+            view_record = MovieViewHistory(
+                user_id=user_id,
+                movie_id=movie_id,
+            )
+            db.add(view_record)
+            db.commit()
+        except Exception as exc:
+            db.rollback()
+            print("Lỗi lưu MovieViewHistory:", exc)
 
-    db.add(view_record)
-    db.commit()
-
-    # Lấy danh sách phim tương tự
     recommendations = queries.get_recommendations(
         db,
         movie_id,
     )
 
     selected_movie = movie_to_dict(movie)
-
     recommended_movies = [
         (
             movie_to_dict(item[0]),
@@ -583,17 +559,12 @@ def api_search_movies(
     limit: int = Query(default=30, ge=1, le=100),
     db: Session = Depends(get_db),
 ):
-    """
-    API tìm kiếm phim.
-    """
-
     if q.strip():
         results = queries.search_movies(
             db,
             q.strip(),
             limit=limit,
         )
-
     else:
         results = queries.get_all_movies(db)
 
@@ -607,16 +578,19 @@ def api_search_movies(
 
 
 # =========================================================
-# 14. API GỢI Ý PHIM TƯƠNG TỰ
+# 14. API GỢI Ý PHIM TƯƠNG TỰ (HỖ TRỢ CHẾ ĐỘ KHÁCH + SSO da4)
 # =========================================================
 
 @app.get("/api/movies/{movie_id}/similar")
-def api_similar_movies(
+async def api_similar_movies(
     movie_id: int,
+    request: Request,
     db: Session = Depends(get_db),
 ):
     """
-    API lấy danh sách phim tương tự.
+    API lấy danh sách phim tương tự:
+    - Chế độ khách: vẫn trả danh sách gợi ý nhưng không lưu MovieViewHistory.
+    - Đã đăng nhập SSO hoặc có session: lưu lịch sử xem/gợi ý vào DB.
     """
 
     movie = (
@@ -631,12 +605,46 @@ def api_similar_movies(
             detail="Không tìm thấy phim",
         )
 
+    sso_user = None
+    auth_header = request.headers.get("Authorization") or request.headers.get("X-SSO-Token")
+    if auth_header:
+        try:
+            sso_user = await verify_da4(request)  # type: ignore[arg-type]
+        except Exception:
+            sso_user = None
+
+    sso_user_id = (
+        (sso_user.get("user_id") if isinstance(sso_user, dict) else None)
+        or request.session.get("user_id")
+    )
+    is_guest = sso_user_id is None
+    db_saved = False
+
+    if not is_guest:
+        try:
+            view_record = MovieViewHistory(
+                user_id=sso_user_id,
+                movie_id=movie_id,
+            )
+            db.add(view_record)
+            db.commit()
+            db_saved = True
+        except Exception as exc:
+            db.rollback()
+            print("Lỗi lưu lịch sử gợi ý da4:", exc)
+
     recommendations = queries.get_recommendations(
         db,
         movie_id,
     )
 
     return {
+        "guest_mode": is_guest,
+        "user_id": sso_user_id,
+        "username": (
+            sso_user.get("username") if isinstance(sso_user, dict) else None
+        ) or ("Khách" if is_guest else None),
+        "db_saved": db_saved,
         "movie": movie_to_dict(movie),
         "recommendations": [
             {
@@ -645,4 +653,20 @@ def api_similar_movies(
             }
             for item in recommendations
         ],
+    }
+
+
+@app.post("/api/auth/sso-session")
+async def create_sso_session(
+    request: Request,
+    sso_user: dict = Depends(verify_da4),
+):
+    uid = sso_user.get("user_id")
+    if uid is not None:
+        request.session["user_id"] = uid
+    return {
+        "ok": True,
+        "user_id": uid,
+        "username": sso_user.get("username"),
+        "full_name": sso_user.get("full_name"),
     }
